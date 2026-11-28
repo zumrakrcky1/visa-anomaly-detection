@@ -1,0 +1,37 @@
+# Sanal ortam ve Python önbellekleri
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook geçici dosyaları
+.ipynb_checkpoints/
+
+# Veri seti ve büyük arşivler (GitHub'a yüklenmez)
+VisA/
+data/VisA/
+*.tar
+*.tar.gz
+*.zip
+
+# Eğitilmiş model ağırlıkları ve eski model klasörü
+autoencoder_models/
+checkpoints/**/*.pth
+checkpoints/**/*.pt
+checkpoints/**/*.ckpt
+checkpoints/**/*.pkl
+checkpoints/**/*.npy
+checkpoints/**/*.npz
+
+# Deney çıktıları (görsel ve CSV sonuçları)
+results/**/*.png
+results/**/*.jpg
+results/**/*.jpeg
+results/**/*.csv
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
