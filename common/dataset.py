@@ -148,6 +148,8 @@ class VisAEvalDataset(Dataset):
             mask_img = Image.open(mask_path).convert("L")
             if self.mask_transform is not None:
                 mask = self.mask_transform(mask_img)
+                # VisA maskeleri 0/1 değerli; ToTensor sonrası 1/255 olur, bu yüzden ikiliye çevir.
+                mask = (mask > 0).float()
             else:
                 mask_img = mask_img.resize((self.image_size, self.image_size), Image.NEAREST)
                 mask = torch.from_numpy((np.array(mask_img) > 0).astype(np.float32)).unsqueeze(0)
