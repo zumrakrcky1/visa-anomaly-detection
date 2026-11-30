@@ -63,7 +63,7 @@ def get_transforms(
             (image_size, image_size),
             interpolation=transforms.InterpolationMode.NEAREST,
         ),
-        transforms.ToTensor(),
+        transforms.PILToTensor(),
     ])
 
     return transforms.Compose(train_ops), transforms.Compose(eval_ops), mask_ops

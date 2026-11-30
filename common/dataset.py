@@ -147,7 +147,8 @@ class VisAEvalDataset(Dataset):
         if mask_path is not None and os.path.exists(mask_path):
             mask_img = Image.open(mask_path).convert("L")
             if self.mask_transform is not None:
-                mask = self.mask_transform(mask_img)
+                # VisA maskeleri 0/1 veya 0/255 olabildiği için > 0 ile kesin binary yap
+                mask = (self.mask_transform(mask_img) > 0).float()
             else:
                 mask_img = mask_img.resize((self.image_size, self.image_size), Image.NEAREST)
                 mask = torch.from_numpy((np.array(mask_img) > 0).astype(np.float32)).unsqueeze(0)
