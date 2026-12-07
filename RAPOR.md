@@ -147,7 +147,41 @@ Tüm varyantlar aynı bölme ve aynı eşik protokolüyle değerlendirilmiştir.
 
 ![Autoencoder varyantları](docs/figures/ae_variants_image_auroc.png)
 
-<!-- ABLASYON -->
+### 4.4 Ablasyon: örnekleme katmanı ve kayıp fonksiyonu
+
+Piksel uzayındaki Autoencoder'da iki tasarım kararının etkisi ayrıca ölçülmüştür. Tüm modeller aynı protokolle eğitilmiştir: 40 epoch, AdamW (lr 1e-3), cosine LR, en iyi validation kaybı, tek tohum (42). Değerlendirmede yumuşatılmış L1 haritası ve val-normal eşiği kullanılmıştır. Toplam 24 model eğitilmiştir. Combined + MaxPool/Bilinear modeli iki deneyde ortaktır.
+
+**Örnekleme.** Kayıp fonksiyonu Combined (0.5·L1 + 0.1·MSE + 0.4·(1−SSIM)) olarak sabitlenmiştir.
+
+| Varyant | capsules | pipe_fryum | pcb1 | Image AUROC (ort.) | Pixel AP | AUPRO | Dice |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Stride + Bilinear | 0.846 | 0.868 | 0.776 | 0.830 | 0.152 | 0.846 | 0.162 |
+| **MaxPool + Bilinear** | **0.878** | **0.893** | 0.770 | **0.847** | **0.192** | **0.862** | **0.176** |
+| AvgPool + Bilinear | 0.867 | 0.878 | 0.753 | 0.833 | 0.165 | 0.855 | 0.166 |
+| Stride + ConvTranspose | 0.763 | 0.885 | 0.415 | 0.688 | 0.103 | 0.757 | 0.087 |
+
+**Kayıp fonksiyonu.** Mimari MaxPool + Bilinear olarak sabitlenmiştir.
+
+| Kayıp | capsules | pipe_fryum | pcb1 | Image AUROC (ort.) | Pixel AP | AUPRO | Dice |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| MSE | 0.871 | 0.893 | 0.819 | 0.861 | 0.185 | 0.850 | 0.168 |
+| L1 | 0.850 | 0.876 | 0.709 | 0.811 | 0.139 | 0.835 | 0.141 |
+| L1 + MSE | 0.854 | 0.887 | 0.777 | 0.840 | 0.152 | 0.840 | 0.145 |
+| **L1 + SSIM** | **0.880** | 0.883 | **0.844** | **0.869** | 0.189 | 0.860 | **0.176** |
+| Combined | 0.878 | **0.893** | 0.770 | 0.847 | **0.192** | **0.862** | **0.176** |
+
+(Kategori sütunları Image AUROC'tur.)
+
+![Ablasyon](docs/figures/ablation_image_auroc.png)
+
+**Bulgular.**
+
+- **ConvTranspose açık ara en kötü seçimdir.** Ortalama Image AUROC 0.688'dir ve pcb1'de 0.415'e, yani rastgele tahminin altına düşer. Muhtemel neden şudur: ConvTranspose'un ürettiği damalı (checkerboard) desen, normal görüntülerde de yüksek yeniden yapılandırma hatası üretir. Bu hata, kartın ince ve tekrarlayan yapısıyla birleşince normal ile kusurlu ayrılamaz. Bilinear upsample ile bu sorun ortadan kalkar. V3'te bilinear tercih edilmesinin gerekçesi budur.
+- **Bilinear yukarı örneklemede alt örnekleme türü ikincil önemdedir.** Üç varyant 0.830–0.847 aralığındadır. MaxPool bütün piksel ve bölge metriklerinde hafifçe öndedir.
+- **SSIM içeren kayıplar en iyisidir.** Yalnız L1 en zayıf kayıptır (0.811). Yapısal benzerliği ölçen SSIM eklendiğinde, özellikle pcb1'de 0.709'dan 0.844'e çıkılır. L1 + SSIM ile Combined arasındaki fark küçüktür: L1 + SSIM tespitte, Combined Pixel AP ve AUPRO'da öndedir.
+- **Farklar küçüktür ve tek tohumla ölçülmüştür.** 0.01–0.02 düzeyindeki farkların gürültü olabileceği unutulmamalıdır. Yalnızca ConvTranspose'un ve yalnız L1'in geride kalması güçlü bir bulgudur.
+- **Daha küçük bir piksel AE yarışabilir.** Ablasyondaki küçük model (latent 48 kanal, 40 epoch) capsules'ta 0.878'e ulaşır. Bu, V3 ResAE'nin (0.842) ve V4 FeatureAE'nin (0.803) üzerindedir. Ancak pcb1'de 0.77–0.84'te kalır ve V4'ün (0.905) gerisindedir. Kapsüllerde piksel düzeyindeki renk ve şekil bilgisi yeterlidir. Parlak ve ince yapılı kartta ise önceden eğitilmiş özellikler belirleyicidir.
+
 
 ## 5. Tartışma
 

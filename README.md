@@ -66,7 +66,7 @@ Tüm komutlar proje kökünden çalıştırılır:
 # 4) Karşılaştırma tablosu ve grafikleri -> results/comparison/<bölme>/
 .\.venv\Scripts\python.exe -m compare_methods
 
-# 5) (İsteğe bağlı) Autoencoder pooling/upsampling ve kayıp fonksiyonu ablasyonları (~2 saat)
+# 5) (İsteğe bağlı) Autoencoder pooling/upsampling ve kayıp fonksiyonu ablasyonları (~2,5 saat, RTX 2050)
 .\.venv\Scripts\python.exe -m methods.autoencoder.experiments
 
 # 6) Üç yöntemin aynı görüntülerdeki haritaları (nitel karşılaştırma)
