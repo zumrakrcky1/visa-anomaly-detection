@@ -86,7 +86,7 @@ Checkpoint ve sonuçlar bölmeye göre ayrı klasörlere yazılır. Böylece bir
 - **Pixel AUROC / Pixel AP:** piksel düzeyinde konumlandırma. Anomali pikselleri çok az olduğu için AP daha ayırt edicidir.
 - **AUPRO:** Per-Region Overlap eğrisinin FPR ≤ 0.3 aralığındaki normalize alanı. Her anomali bölgesini eşit ağırlıkla sayar (MVTec AD/VisA standardı).
 - **Dice / IoU:** Eşik, test maskelerine bakılmadan **validation setindeki normal görüntülerin piksel skorlarının %99 yüzdeliğinden** seçilir (`PIXEL_THRESHOLD_QUANTILE`).
-- **Dice / IoU (oracle):** Test maskelerine göre en iyi eşikle hesaplanan üst sınır. Gerçek kullanımda bu eşik bilinemez; yalnızca bilgi amaçlı raporlanır.
+- **Dice / IoU (oracle):** Eşik test maskelerinden seçilir (tüm test piksellerinde F1'i en yüksek yapan eşik; eski yöntem). Test bilgisi kullandığı için adil değildir, yalnızca bilgi amaçlı raporlanır. Görüntü başına ortalama Dice'ı maksimize etmediği için her zaman üst sınır değildir.
 
 **Test bilgisi sızdırmama:** Hiçbir hiperparametre ve eşik test setine bakılarak seçilmez. Ana tabloda Autoencoder'ı temsil eden varyant `config.AE_MAIN_VARIANT` (V4_FeatureAE) ile önceden sabitlenmiştir. Test sonuçlarına göre ayarlanmış V4 harita parametreleri yalnızca `V4_FeatureAE_tuned_oracle` satırı olarak ablasyon tablosunda gösterilir.
 

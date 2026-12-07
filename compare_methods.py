@@ -82,8 +82,8 @@ def to_markdown(table: pd.DataFrame, split_mode: str) -> str:
         lines.append("")
     lines.append(
         "Dice/IoU eşiği validation setindeki normal görüntülerin piksel skorlarının %99 yüzdeliğidir "
-        "(test bilgisi kullanılmaz). 'oracle' sütunları test maskelerine göre en iyi eşikle hesaplanmış "
-        "üst sınırdır ve yalnızca bilgi amaçlıdır."
+        "(test bilgisi kullanılmaz). 'oracle' sütunlarında eşik test maskelerinden (tüm test piksellerinde "
+        "F1'i en yüksek yapan değer) seçilmiştir; test bilgisi kullandığı için yalnızca bilgi amaçlıdır."
     )
     return "\n".join(lines) + "\n"
 

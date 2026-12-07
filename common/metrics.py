@@ -103,7 +103,9 @@ def find_optimal_threshold(gt_masks: np.ndarray, anomaly_maps: np.ndarray) -> fl
     """Precision-Recall eğrisi üzerinden maksimum F1 (Dice) eşik değerini bulur.
 
     DİKKAT: Test maskelerini kullanır ("oracle" eşik). Gerçek kullanımda bu bilgi yoktur;
-    yalnızca üst sınır olarak raporlanmalıdır. Adil eşik için `threshold_from_normal_maps`.
+    yalnızca bilgi amaçlı raporlanmalıdır. Havuzlanmış piksel F1'ini maksimize eder, görüntü
+    başına ortalama Dice'ı değil; bu yüzden kesin bir üst sınır değildir.
+    Adil eşik için `threshold_from_normal_maps`.
     """
     gt_flat = (np.asarray(gt_masks) > 0.5).astype(int).ravel()
     pred_flat = np.asarray(anomaly_maps).astype(float).ravel()
