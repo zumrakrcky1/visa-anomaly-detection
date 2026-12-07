@@ -27,6 +27,7 @@ visa-anomaly-detection/
 ├── make_qualitative_figure.py  # Aynı görüntülerde üç yöntemin anomali haritaları
 ├── RAPOR.md                    # Proje raporu (yöntemler, sonuçlar, tartışma)
 ├── docs/figures/               # Raporda kullanılan şekiller
+├── sunum/                      # Sunum (düzenlenebilir HTML slaytlar), PDF'ler ve sunum rehberi
 ├── tests/                      # Metrik ve veri bölmesi testleri (python -m pytest tests)
 ├── notebooks/                  # İlk Colab baseline notebook'u (arşiv)
 ├── data/VisA/                  # Veri seti (git'e eklenmez)
@@ -118,4 +119,4 @@ Resmî bölmede ortalama (3 kategori):
 | PaDiM | 0.802 | 0.969 | 0.301 | 0.781 | 0.158 |
 | PatchCore | **0.902** | **0.991** | **0.716** | 0.895 | 0.151 |
 
-Kategori bazlı sonuçlar, şekiller, Autoencoder ablasyonları ve tartışma için: **[RAPOR.md](RAPOR.md)**. Güncel tablolar `python -m compare_methods` ile `results/comparison/official/comparison.md` dosyasına yazılır.
+Kategori bazlı sonuçlar, şekiller, Autoencoder ablasyonları ve tartışma için: **[RAPOR.md](RAPOR.md)**. Sunum ve sunum rehberi: **[sunum/](sunum/README.md)**. Güncel tablolar `python -m compare_methods` ile `results/comparison/official/comparison.md` dosyasına yazılır.

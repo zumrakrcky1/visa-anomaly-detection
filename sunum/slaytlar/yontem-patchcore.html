@@ -1,0 +1,31 @@
+<section id="yontem-patchcore">
+<div class="head">
+<p class="eyebrow">YÖNTEM 3 · PATCHCORE</p>
+<h2>PatchCore: normal parçaların hafızası</h2>
+</div>
+<div class="split" style="gap:56px;">
+<div class="col" style="flex:none;width:600px;gap:24px;">
+<p class="tag pc">Ağ eğitilmez, hafıza tutulur</p>
+<p style="font-size:28px;">Normal görüntüleri küçük <b>yamalara</b> böler, her yamanın özelliğini (WideResNet50) bir <b>hafızada</b> saklar.</p>
+<p style="font-size:28px;">Hafıza çok büyük: pcb1'de 786.432 yama. En iyi temsil eden <b>%10'u</b> seçilir (coreset).</p>
+<p style="font-size:28px;">Testte: her yamanın hafızadaki <b>en yakın komşusuna uzaklığı</b> = anomali.</p>
+<p class="note">Konumdan bağımsızdır: yama görüntünün neresinde olursa olsun hafızayla karşılaştırılabilir.</p>
+</div>
+<div class="code" style="width:1008px;">
+<p class="ctitle">methods/patchcore · sadeleştirilmiş</p>
+<p class="ln cm"># Coreset: seçime en uzak yamayı ekle, k kez</p>
+<p class="ln">for i in range(k):</p>
+<p class="ln">&#160;&#160;&#160;&#160;selected[i] = current</p>
+<p class="ln">&#160;&#160;&#160;&#160;c = projected[current]</p>
+<p class="ln">&#160;&#160;&#160;&#160;dist = sq_norms - 2.0 * (projected @ c) + sq_norms[current]</p>
+<p class="ln">&#160;&#160;&#160;&#160;torch.minimum(min_dist, dist, out=min_dist)</p>
+<p class="ln">&#160;&#160;&#160;&#160;current = <span class="hl">torch.argmax(min_dist)</span></p>
+<p class="ln">&#160;</p>
+<p class="ln cm"># Test: her yamanın en yakın komşusu</p>
+<p class="ln">dist_sq = (q ** 2).sum(dim=1, keepdim=True)</p>
+<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;- 2.0 * (q @ memory_bank.T) + bank_sq</p>
+<p class="ln">score = <span class="hl">dist_sq.min(dim=1).values.sqrt()</span></p>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

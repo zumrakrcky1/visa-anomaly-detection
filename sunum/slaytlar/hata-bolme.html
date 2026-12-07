@@ -1,0 +1,26 @@
+<section id="hata-bolme">
+<div class="head">
+<p class="eyebrow">HATA 5–6 · TEST VERİSİNE BAKILDI MI?</p>
+<h2>Kendi veri bölmemiz kıyaslamayı imkânsız kılıyordu</h2>
+</div>
+<div class="split" style="gap:56px;">
+<div class="col" style="flex:none;width:640px;gap:22px;">
+<p style="font-size:28px;"><b style="color:#14213D;">Belirti:</b> Veriyi kendimiz %70 / %15 / %15 bölmüştük. Sonuçlarımız makalelerdeki sayılarla kıyaslanamıyordu.</p>
+<p style="font-size:28px;"><b style="color:#14213D;">Gizli risk:</b> Resmî bölmeye geçince eski modeller, eğitimde gördükleri görüntüleri “test” diye değerlendirebilirdi. Sonuç sessizce şişerdi.</p>
+<p style="font-size:28px;"><b style="color:#14213D;">Çözüm:</b> VisA'nın resmî bölmesine geçtik. Her bölmenin modelleri ayrı klasörde; eğitim ve testin kesişmediği her çalıştırmada test ediliyor.</p>
+</div>
+<div class="code" style="width:968px;">
+<p class="ctitle">config/config.py · common/utils.py · tests/test_split.py</p>
+<p class="ln cm"># Resmî VisA bölmesi (split_csv/1cls.csv)</p>
+<p class="ln good">SPLIT_MODE = "official"</p>
+<p class="ln">&#160;</p>
+<p class="ln cm"># Her bölmenin modeli kendi klasöründe</p>
+<p class="ln good">ckpt_dir = CHECKPOINTS_DIR / method_name / split_mode</p>
+<p class="ln">&#160;</p>
+<p class="ln cm"># Otomatik test: eğitim görüntüsü testte olamaz</p>
+<p class="ln good">assert not set(train) &amp; test_paths, \</p>
+<p class="ln good">&#160;&#160;&#160;&#160;"train görüntüsü testte"</p>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

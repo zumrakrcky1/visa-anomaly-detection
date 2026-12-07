@@ -1,0 +1,19 @@
+<section id="ae-yolculuk">
+<div class="head">
+<p class="eyebrow">AUTOENCODER · BEŞ SÜRÜMÜN HİKÂYESİ</p>
+<h2>En büyük sıçrama: pikseller yerine özellikleri yeniden üretmek</h2>
+</div>
+<p class="lead" style="font-size:28px;">Her sürümde tek bir şeyi değiştirdik. Ortalama Image AUROC (0,5 = yazı tura):</p>
+<div class="hgroup" style="gap:18px;">
+<div class="hrow"><p class="hname" style="width:230px;">V1 · basit ağ</p><div class="hbar ae" style="width:439px;"></div><p class="hval" style="width:70px;">0,61</p><p style="font-size:24px;color:#5B6473;">ham piksel farkı</p></div>
+<div class="hrow"><p class="hname" style="width:230px;">V2</p><div class="hbar ae" style="width:483px;"></div><p class="hval" style="width:70px;">0,67</p><p style="font-size:24px;color:#5B6473;">+ haritayı yumuşatma (aynı model)</p></div>
+<div class="hrow"><p class="hname" style="width:230px;color:#5B6473;">V3 · algısal fark</p><div class="hbar ae" style="width:429px;opacity:0.45;"></div><p class="hval" style="width:70px;">0,60</p><p style="font-size:24px;color:#5B6473;">denendi, geriledi</p></div>
+<div class="hrow"><p class="hname" style="width:230px;">V3 · ResAE</p><div class="hbar ae" style="width:573px;"></div><p class="hval" style="width:70px;">0,80</p><p style="font-size:24px;color:#5B6473;">+ residual bloklar, SSIM kaybı</p></div>
+<div class="hrow"><p class="hname" style="width:230px;">V5 · gürültülü</p><div class="hbar ae" style="width:580px;"></div><p class="hval" style="width:70px;">0,81</p><p style="font-size:24px;color:#5B6473;">+ girdiye gürültü ve maske</p></div>
+<div class="hrow"><p class="hname" style="width:230px;font-weight:700;">V4 · FeatureAE</p><div class="hbar ae" style="width:642px;background:#14213D;"></div><p class="hval" style="width:70px;">0,89</p><p style="font-size:24px;color:#5B6473;">+ ResNet18 özellik uzayı</p></div>
+</div>
+<div style="border-left:8px solid #B4501A;padding:8px 0 8px 32px;">
+<p style="font-size:28px;color:#14213D;"><b>Neden V4?</b> Piksel tabanlı modeller sensör kartının parlak, ince yüzeyini normalde bile iyi çizemiyor (V3: pcb1'de 0,68). V4 aynı fikri “ağın gördüğü” özelliklerde uyguluyor: pcb1'de 0,91.</p>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Çubuk uzunluğu 0–1 ölçeğinde</p><p class="pnum"></p></div>
+</section>

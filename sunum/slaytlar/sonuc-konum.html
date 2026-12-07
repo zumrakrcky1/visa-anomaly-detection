@@ -1,0 +1,32 @@
+<section id="sonuc-konum">
+<div class="head">
+<p class="eyebrow">SONUÇ 2 · KUSURUN YERİNİ BULMA (ÜÇ ÖLÇÜTÜN ORTALAMASI)</p>
+<h2>Aynı haritalar, üç ölçüt: biri her şeyi “iyi” gösteriyor</h2>
+</div>
+<div class="split" style="gap:64px;">
+<div class="col" style="flex:none;width:820px;gap:28px;">
+<div class="hgroup"><p style="font-size:26px;font-weight:600;color:#14213D;">Pixel AUROC</p>
+<div class="hrow"><p class="hname">Autoencoder</p><div class="hbar ae" style="width:513px;"></div><p class="hval">0,99</p></div>
+<div class="hrow"><p class="hname">PaDiM</p><div class="hbar padim" style="width:503px;"></div><p class="hval">0,97</p></div>
+<div class="hrow"><p class="hname">PatchCore</p><div class="hbar pc" style="width:515px;"></div><p class="hval">0,99</p></div>
+</div>
+<div class="hgroup"><p style="font-size:26px;font-weight:600;color:#14213D;">Pixel AP</p>
+<div class="hrow"><p class="hname">Autoencoder</p><div class="hbar ae" style="width:287px;"></div><p class="hval">0,55</p></div>
+<div class="hrow"><p class="hname">PaDiM</p><div class="hbar padim" style="width:156px;"></div><p class="hval">0,30</p></div>
+<div class="hrow"><p class="hname">PatchCore</p><div class="hbar pc" style="width:372px;"></div><p class="hval">0,72</p></div>
+</div>
+<div class="hgroup"><p style="font-size:26px;font-weight:600;color:#14213D;">AUPRO</p>
+<div class="hrow"><p class="hname">Autoencoder</p><div class="hbar ae" style="width:467px;"></div><p class="hval">0,90</p></div>
+<div class="hrow"><p class="hname">PaDiM</p><div class="hbar padim" style="width:406px;"></div><p class="hval">0,78</p></div>
+<div class="hrow"><p class="hname">PatchCore</p><div class="hbar pc" style="width:465px;"></div><p class="hval">0,90</p></div>
+</div>
+</div>
+<div class="col" style="gap:24px;">
+<p style="font-size:28px;"><b style="color:#14213D;">Pixel AUROC</b> üç yöntemde de 0,97–0,99. Neden? Piksellerin %99'dan fazlası normal; sağlam zemini “normal” demek kolay, bu da puanı şişiriyor.</p>
+<p style="font-size:28px;"><b style="color:#14213D;">Pixel AP</b> yalnızca kusurlu piksellere odaklanır ve farkı ortaya çıkarır: PatchCore 0,72, PaDiM 0,30.</p>
+<p style="font-size:28px;"><b style="color:#14213D;">AUPRO</b> her kusuru eşit sayar; küçük kusurlar büyüklerin gölgesinde kalmaz. Burada Autoencoder ve PatchCore başa baş.</p>
+<p style="font-size:26px;color:#B4501A;font-weight:600;">Ders: tek bir ölçüte bakmak yanıltır.</p>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Çubuk uzunluğu 0–1 ölçeğinde</p><p class="pnum"></p></div>
+</section>

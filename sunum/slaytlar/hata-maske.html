@@ -1,0 +1,26 @@
+<section id="hata-maske">
+<div class="head">
+<p class="eyebrow">HATA 1 · BU SAYI MANTIKLI MI?</p>
+<h2>Kusur maskeleri bilgisayara boş görünüyordu</h2>
+</div>
+<div class="split" style="gap:56px;">
+<div class="col" style="flex:none;width:640px;gap:22px;">
+<p style="font-size:28px;"><b style="color:#14213D;">Belirti:</b> Pixel AUROC hesaplanamıyordu (NaN); Dice ve IoU her yöntemde tam 0.</p>
+<p style="font-size:28px;"><b style="color:#14213D;">Neden:</b> VisA kusuru 255 ile değil <b>1</b> ile işaretliyor. Dönüşüm her değeri 255'e böldü: kusur pikselleri 0,004 oldu. Metrik ise 0,5'ten büyüğü kusur sayıyordu, yani hiçbir piksel “kusur” değildi.</p>
+<p style="font-size:28px;"><b style="color:#14213D;">Çözüm:</b> Maskeyi dönüşümden sonra kesin ikiliye çevirmek: 0'dan büyük her piksel kusurdur.</p>
+<p class="note">Ekipten iki kişi bu hatayı birbirinden habersiz bulup düzeltti; iki düzeltme Git'te çakıştı ve elle birleştirildi.</p>
+</div>
+<div class="code" style="width:968px;">
+<p class="ctitle">common/dataset.py · common/data_loader.py</p>
+<p class="ln cm"># ÖNCE</p>
+<p class="ln bad">mask = self.mask_transform(mask_img)</p>
+<p class="ln cm"># ToTensor(): 1 → 1/255 = 0.004</p>
+<p class="ln cm"># metrics.py: gt = mask &gt; 0.5 → kusur pikseli yok</p>
+<p class="ln">&#160;</p>
+<p class="ln cm"># SONRA</p>
+<p class="ln good">mask = (self.mask_transform(mask_img) &gt; 0).float()</p>
+<p class="ln good">transforms.PILToTensor()  <span class="cm"># 0–255 ölçeği korunur</span></p>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

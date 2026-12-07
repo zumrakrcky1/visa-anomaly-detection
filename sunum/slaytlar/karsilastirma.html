@@ -1,0 +1,19 @@
+<section id="karsilastirma">
+<div class="head">
+<p class="eyebrow">KIYASLAMA · YAN YANA</p>
+<h2>Her yöntemin güçlü ve zayıf olduğu yer</h2>
+</div>
+<table class="tbl" style="font-size:26px;">
+<tr><th style="width:40%;">Ölçüt (aksi yazmadıkça 3 kategorinin ortalaması)</th><th style="width:20%;color:#3274A1;">Autoencoder V4</th><th style="width:20%;color:#A8561A;">PaDiM</th><th style="width:20%;color:#2F7A31;">PatchCore</th></tr>
+<tr><td>Kusurlu ürünü bulma (Image AUROC)</td><td>0,89</td><td>0,80</td><td><b>0,90</b></td></tr>
+<tr><td>Kusurlu pikselleri yakalama (Pixel AP)</td><td>0,55</td><td>0,30</td><td><b>0,72</b></td></tr>
+<tr><td>Her kusuru eşit sayan (AUPRO)</td><td><b>0,90</b></td><td>0,78</td><td><b>0,90</b></td></tr>
+<tr><td>Sınırı çizme (Dice)</td><td><b>0,19</b></td><td>0,16</td><td>0,15</td></tr>
+<tr><td>Dağınık nesne: kapsüller (Image AUROC)</td><td><b>0,80</b></td><td>0,61</td><td>0,74</td></tr>
+<tr><td>Hazırlık süresi (kategori başına)</td><td>5–10 dk eğitim</td><td><b>15 sn’den az</b></td><td>1,5–6 dk</td></tr>
+<tr><td>Kaydedilen model boyutu</td><td><b>3–4 MB</b></td><td>158 MB</td><td>153–308 MB</td></tr>
+<tr><td>Ağ eğitimi gerekiyor mu?</td><td>Evet</td><td><b>Hayır</b></td><td><b>Hayır</b></td></tr>
+</table>
+<p class="note">Kalın: o satırdaki en iyi değer. Süreler RTX 2050 (4 GB) dizüstü GPU'da ölçüldü.</p>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

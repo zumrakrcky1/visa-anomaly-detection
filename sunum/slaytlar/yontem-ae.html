@@ -1,0 +1,30 @@
+<section id="yontem-ae">
+<div class="head">
+<p class="eyebrow">YÖNTEM 1 · AUTOENCODER</p>
+<h2>Autoencoder: yalnızca normali çizebilen ressam</h2>
+</div>
+<div class="split" style="gap:56px;">
+<div class="col" style="flex:none;width:600px;gap:24px;">
+<p class="tag ae">Eğitilen bir sinir ağı</p>
+<p style="font-size:28px;">Ağ, görüntüyü küçük bir özete <b>sıkıştırıp geri çizmeyi</b> öğrenir. Yalnızca normal ürünle eğitildiği için kusuru çizemez.</p>
+<p style="font-size:28px;"><b>Geri çizemediği yer = kusur.</b></p>
+<p style="font-size:28px;">En iyi sürümümüz <b>V4</b>, pikselleri değil, hazır bir ağın (ResNet18) gördüğü <b>özellikleri</b> yeniden üretiyor.</p>
+<p class="note">5 sürüm denedik: V1 basit ağ → V3 daha iyi mimari ve kayıp → V4 özellik uzayı → V5 gürültüyle eğitim.</p>
+</div>
+<div class="code" style="width:1008px;">
+<p class="ctitle">V4 FeatureAE · sadeleştirilmiş (train.py, anomaly_map.py)</p>
+<p class="ln cm"># Eğitim: özellikleri sıkıştır ve geri üret</p>
+<p class="ln">feats = extractor(x)  <span class="cm"># donuk ResNet18, 448 kanal</span></p>
+<p class="ln">pred = model(feats)  <span class="cm"># 448 → 64 → 448 kanal</span></p>
+<p class="ln">loss = <span class="hl">F.mse_loss(pred, feats)</span></p>
+<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ 0.5 * (1 - F.cosine_similarity(pred, feats)).mean()</p>
+<p class="ln">&#160;</p>
+<p class="ln cm"># Test: geri üretilemeyen yer = anomali</p>
+<p class="ln">f_in = extractor(x); f_rec = model(f_in)</p>
+<p class="ln">amap = <span class="hl">((f_in - f_rec) ** 2).mean(dim=1)</span></p>
+<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ 0.5 * (1 - F.cosine_similarity(f_in, f_rec))</p>
+<p class="ln">score = top_k_percent_mean(gaussian_blur(amap), 1.0)</p>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>
