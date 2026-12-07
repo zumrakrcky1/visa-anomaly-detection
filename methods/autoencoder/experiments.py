@@ -229,12 +229,10 @@ def main() -> None:
     set_seed()
     device = get_device()
     df_sampling, _ = run_sampling_experiment(device)
-    print("
-=== Pooling / Downsampling / Upsampling ===")
+    print("\n=== Pooling / Downsampling / Upsampling ===")
     print(df_sampling[["category", "method", "image_auroc", "pixel_auroc", "aupro", "dice"]].to_string(index=False))
     df_loss, _ = run_loss_experiment(device)
-    print("
-=== Kayıp Fonksiyonu ===")
+    print("\n=== Kayıp Fonksiyonu ===")
     print(df_loss[["category", "method", "image_auroc", "pixel_auroc", "aupro", "dice"]].to_string(index=False))
 
 

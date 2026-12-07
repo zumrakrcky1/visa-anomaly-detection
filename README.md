@@ -24,6 +24,9 @@ visa-anomaly-detection/
 │   ├── padim/                  # model, anomaly_map, train, test, padim.ipynb
 │   └── patchcore/              # model, anomaly_map, train, test, patchcore.ipynb
 ├── compare_methods.py          # Üç yöntemin sonuçlarını tek tablo/grafikte birleştirir
+├── make_qualitative_figure.py  # Aynı görüntülerde üç yöntemin anomali haritaları
+├── RAPOR.md                    # Proje raporu (yöntemler, sonuçlar, tartışma)
+├── docs/figures/               # Raporda kullanılan şekiller
 ├── notebooks/                  # İlk Colab baseline notebook'u (arşiv)
 ├── data/VisA/                  # Veri seti (git'e eklenmez)
 ├── checkpoints/<yöntem>/<bölme>/
@@ -61,11 +64,17 @@ Tüm komutlar proje kökünden çalıştırılır:
 
 # 4) Karşılaştırma tablosu ve grafikleri -> results/comparison/<bölme>/
 .\.venv\Scripts\python.exe -m compare_methods
+
+# 5) (İsteğe bağlı) Autoencoder pooling/upsampling ve kayıp fonksiyonu ablasyonları (~2 saat)
+.\.venv\Scripts\python.exe -m methods.autoencoder.experiments
+
+# 6) Üç yöntemin aynı görüntülerdeki haritaları (nitel karşılaştırma)
+.\.venv\Scripts\python.exe -m make_qualitative_figure
 ```
 
 Aynı adımlar `methods/<yöntem>/<yöntem>.ipynb` notebook'larından hücre hücre de çalıştırılabilir. Autoencoder notebook'u keşif/ablasyon kaydıdır; raporlanan Autoencoder sonuçları `methods.autoencoder.test` ile üretilir.
 
-Autoencoder mimari (pooling/upsampling) ve kayıp fonksiyonu ablasyonları `methods/autoencoder/experiments.py` içindeki `run_sampling_experiment` ve `run_loss_experiment` fonksiyonlarıyla çalıştırılır.
+4 GB GPU'da Autoencoder eğitimi batch 16 ile yapılır (`AE_BATCH_SIZE`). Batch 32 belleği taşırıp Windows sürücüsünün sistem RAM'ine geçmesine ve eğitimin ~10 kat yavaşlamasına yol açıyordu.
 
 ## Ortak Değerlendirme Kuralları
 
@@ -92,4 +101,12 @@ Checkpoint ve sonuçlar bölmeye göre ayrı klasörlere yazılır. Böylece bir
 
 ## Sonuçlar
 
-Güncel tablo `python -m compare_methods` ile `results/comparison/official/comparison.md` dosyasına yazılır.
+Resmî bölmede ortalama (3 kategori):
+
+| Yöntem | Image AUROC | Pixel AUROC | Pixel AP | AUPRO | Dice |
+|---|---:|---:|---:|---:|---:|
+| Autoencoder (V4_FeatureAE) | 0.892 | 0.988 | 0.552 | **0.899** | **0.188** |
+| PaDiM | 0.802 | 0.969 | 0.301 | 0.781 | 0.158 |
+| PatchCore | **0.902** | **0.991** | **0.716** | 0.895 | 0.151 |
+
+Kategori bazlı sonuçlar, şekiller, Autoencoder ablasyonları ve tartışma için: **[RAPOR.md](RAPOR.md)**. Güncel tablolar `python -m compare_methods` ile `results/comparison/official/comparison.md` dosyasına yazılır.

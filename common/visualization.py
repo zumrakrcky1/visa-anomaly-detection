@@ -110,6 +110,17 @@ def plot_anomaly_sample(
         plt.close(fig)
 
 
+METRIC_TITLES = {
+    "image_auroc": "Image AUROC",
+    "image_ap": "Image AP",
+    "pixel_auroc": "Pixel AUROC",
+    "pixel_ap": "Pixel AP",
+    "aupro": "AUPRO (FPR ≤ 0.3)",
+    "dice": "Dice",
+    "iou": "IoU",
+}
+
+
 def plot_method_comparison(
     df: pd.DataFrame,
     metric_col: str = "image_auroc",
@@ -117,18 +128,26 @@ def plot_method_comparison(
     show: bool = False,
 ) -> None:
     """Birden fazla yöntemin kategori bazlı metriklerini çubuk grafikle karşılaştırır."""
-    plt.figure(figsize=(9, 5))
-    sns.barplot(data=df, x="category", y=metric_col, hue="method")
-    plt.ylim(0.0, 1.05)
-    plt.title(f"Method Comparison - {metric_col}")
-    plt.tight_layout()
+    n_methods = df["method"].nunique()
+    fig, ax = plt.subplots(figsize=(max(9, 1.2 * n_methods * df["category"].nunique()), 5))
+    sns.barplot(data=df, x="category", y=metric_col, hue="method", ax=ax)
+    if n_methods <= 4:
+        for container in ax.containers:
+            ax.bar_label(container, fmt="%.3f", fontsize=8, padding=2)
+    ax.set_ylim(0.0, 1.08)
+    ax.set_xlabel("")
+    ax.set_ylabel(METRIC_TITLES.get(metric_col, metric_col))
+    ax.set_title(METRIC_TITLES.get(metric_col, metric_col))
+    ax.grid(axis="y", alpha=0.3)
+    ax.legend(title=None, loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False)
+    fig.tight_layout()
 
     if save_path is not None:
         p = Path(save_path)
         p.parent.mkdir(parents=True, exist_ok=True)
-        plt.savefig(p, dpi=150)
+        fig.savefig(p, dpi=150, bbox_inches="tight")
 
     if show:
         plt.show()
     else:
-        plt.close()
+        plt.close(fig)

@@ -94,7 +94,7 @@ def main() -> None:
     table = build_table(df)
     table.to_csv(out_dir / "comparison.csv", index=False)
     (out_dir / "comparison.md").write_text(to_markdown(table, SPLIT_MODE), encoding="utf-8")
-    for metric in ["image_auroc", "pixel_auroc", "aupro", "dice"]:
+    for metric in ["image_auroc", "pixel_auroc", "pixel_ap", "aupro", "dice"]:
         plot_method_comparison(df, metric_col=metric, save_path=out_dir / f"comparison_{metric}.png", show=False)
 
     pd.set_option("display.width", 200)
