@@ -96,7 +96,8 @@ def compute_aupro(
     x = np.concatenate([fpr[inside], [fpr_limit]])
     y = np.concatenate([pro[inside], [pro_at_limit]])
     area = float(np.sum((x[1:] - x[:-1]) * (y[1:] + y[:-1]) / 2.0))
-    return area / fpr_limit
+    # Kusursuz haritada toplama yuvarlaması 1.0000000000000002 verebiliyor
+    return float(np.clip(area / fpr_limit, 0.0, 1.0))
 
 
 def find_optimal_threshold(gt_masks: np.ndarray, anomaly_maps: np.ndarray) -> float:

@@ -27,6 +27,7 @@ visa-anomaly-detection/
 ├── make_qualitative_figure.py  # Aynı görüntülerde üç yöntemin anomali haritaları
 ├── RAPOR.md                    # Proje raporu (yöntemler, sonuçlar, tartışma)
 ├── docs/figures/               # Raporda kullanılan şekiller
+├── tests/                      # Metrik ve veri bölmesi testleri (python -m pytest tests)
 ├── notebooks/                  # İlk Colab baseline notebook'u (arşiv)
 ├── data/VisA/                  # Veri seti (git'e eklenmez)
 ├── checkpoints/<yöntem>/<bölme>/
@@ -75,6 +76,14 @@ Tüm komutlar proje kökünden çalıştırılır:
 Aynı adımlar `methods/<yöntem>/<yöntem>.ipynb` notebook'larından hücre hücre de çalıştırılabilir. Autoencoder notebook'u keşif/ablasyon kaydıdır; raporlanan Autoencoder sonuçları `methods.autoencoder.test` ile üretilir.
 
 4 GB GPU'da Autoencoder eğitimi batch 16 ile yapılır (`AE_BATCH_SIZE`). Batch 32 belleği taşırıp Windows sürücüsünün sistem RAM'ine geçmesine ve eğitimin ~10 kat yavaşlamasına yol açıyordu.
+
+## Testler
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests
+```
+
+AUPRO, her eşiği tek tek deneyen yavaş bir tanımla karşılaştırılır. Dice/IoU ve eşik seçimi de test edilir. Veri seti varsa, bölmelerin kesişmediği ve her anomalinin maskesi olduğu da doğrulanır.
 
 ## Ortak Değerlendirme Kuralları
 
