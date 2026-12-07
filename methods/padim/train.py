@@ -11,7 +11,7 @@ import time
 
 import torch
 
-from config.config import CATEGORIES, IMAGE_SIZE, PIN_MEMORY
+from config.config import CATEGORIES, IMAGE_SIZE, PIN_MEMORY, SPLIT_MODE
 from common.data_loader import prepare_category_dataloaders
 from common.utils import get_device, get_method_dirs, set_seed
 from methods.padim.model import BACKBONE_NAME, COV_EPS, GaussianEstimator, PaDiMModel
@@ -52,6 +52,7 @@ def fit_category(category: str, model: PaDiMModel, device: torch.device) -> dict
             "image_size": IMAGE_SIZE,
             "backbone": BACKBONE_NAME,
             "num_train_images": estimator.n,
+            "split": SPLIT_MODE,
         },
         model_path,
     )

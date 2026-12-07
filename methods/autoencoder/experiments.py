@@ -1,6 +1,7 @@
 """Kontrollü ablasyon deneyleri (Mimari örnekleme ve Loss fonksiyonu karşılaştırmaları)."""
 
 import copy
+import gc
 import time
 from pathlib import Path
 from typing import Callable
@@ -10,7 +11,7 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-from config.config import CATEGORIES, PIN_MEMORY, SEED
+from config.config import CATEGORIES, PIN_MEMORY, SEED, SPLIT_MODE
 from common.data_loader import prepare_category_dataloaders
 from common.metrics import evaluate_anomaly_detection, save_metrics_csv
 from common.utils import ensure_dir, get_method_dirs
@@ -95,8 +96,22 @@ def _train_or_load_and_eval(
         scores.append(sc)
         amaps.append(amap)
 
-    metrics = evaluate_anomaly_detection(labels_arr, np.array(scores), masks_arr, np.array(amaps))
-    metrics.update({"category": category, "method": tag})
+    # Dice/IoU eşiği için validation (yalnızca normal) haritaları
+    val_maps = []
+    with torch.no_grad():
+        for x, _ in val_loader:
+            recs_v = model(x.to(device, non_blocking=PIN_MEMORY)).cpu()
+            for i in range(x.size(0)):
+                val_maps.append(compute_reconstruction_residual(x[i], recs_v[i], mode="v2_smooth")[0])
+
+    metrics = evaluate_anomaly_detection(
+        labels_arr, np.array(scores), masks_arr, np.array(amaps), val_maps=np.array(val_maps)
+    )
+    metrics.update({"category": category, "method": tag, "split": SPLIT_MODE})
+    del model
+    gc.collect()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
 
     anom_idx = int(np.where(labels_arr == 1)[0][0])
     sample = {
@@ -201,3 +216,25 @@ def run_loss_experiment(
 
     df = save_metrics_csv(records, res_dir / "exp_loss.csv")
     return df, sample_outputs
+
+
+def main() -> None:
+    """Örnekleme ve kayıp fonksiyonu ablasyonlarını sırayla çalıştırır.
+
+    Kullanım:
+        python -m methods.autoencoder.experiments
+    """
+    from common.utils import get_device, set_seed
+
+    set_seed()
+    device = get_device()
+    df_sampling, _ = run_sampling_experiment(device)
+    print("\n=== Pooling / Downsampling / Upsampling ===")
+    print(df_sampling[["category", "method", "image_auroc", "pixel_auroc", "aupro", "dice"]].to_string(index=False))
+    df_loss, _ = run_loss_experiment(device)
+    print("\n=== Kayıp Fonksiyonu ===")
+    print(df_loss[["category", "method", "image_auroc", "pixel_auroc", "aupro", "dice"]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

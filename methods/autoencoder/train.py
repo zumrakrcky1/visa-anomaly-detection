@@ -8,6 +8,7 @@ Kullanım:
 
 import argparse
 import copy
+import gc
 import time
 from pathlib import Path
 
@@ -18,8 +19,8 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
-from config.config import BATCH_SIZE, CATEGORIES, DATASET_ROOT, IMAGE_SIZE, LEARNING_RATE, NUM_EPOCHS, PATIENCE, PIN_MEMORY, SEED, TEST_RATIO, TRAIN_RATIO, VAL_RATIO
-from common.dataset import get_normal_images, split_normal_images
+from config.config import AE_BATCH_SIZE, CATEGORIES, IMAGE_SIZE, LEARNING_RATE, NUM_EPOCHS, PATIENCE, PIN_MEMORY
+from common.dataset import get_category_split
 from common.utils import get_device, get_method_dirs, set_seed
 from common.visualization import plot_training_curves
 from methods.autoencoder.losses import CombinedReconstructionLoss
@@ -50,11 +51,9 @@ class CachedNormalTensorDataset(Dataset):
         return img, img
 
 
-def _build_cached_loaders(category: str, batch_size: int = BATCH_SIZE) -> tuple[DataLoader, DataLoader]:
-    normal_paths = get_normal_images(category, dataset_root=DATASET_ROOT)
-    train_paths, val_paths, _ = split_normal_images(
-        normal_paths, train_ratio=TRAIN_RATIO, val_ratio=VAL_RATIO, test_ratio=TEST_RATIO, seed=SEED
-    )
+def _build_cached_loaders(category: str, batch_size: int = AE_BATCH_SIZE) -> tuple[DataLoader, DataLoader]:
+    # Tüm yöntemlerle aynı bölme (config.SPLIT_MODE); test görüntüleri burada hiç yüklenmez.
+    train_paths, val_paths, _ = get_category_split(category)
     train_ds = CachedNormalTensorDataset(train_paths, image_size=IMAGE_SIZE, augment=True)
     val_ds = CachedNormalTensorDataset(val_paths, image_size=IMAGE_SIZE, augment=False)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=0, pin_memory=PIN_MEMORY)
@@ -317,15 +316,17 @@ def main() -> None:
 
     set_seed()
     device = get_device()
+    trainers = {"v1": train_v1, "v3": train_v3, "v4": train_v4, "v5": train_v5}
     for category in CATEGORIES:
-        if args.version in ("v1", "all"):
-            train_v1(category, device)
-        if args.version in ("v3", "all"):
-            train_v3(category, device)
-        if args.version in ("v4", "all"):
-            train_v4(category, device)
-        if args.version in ("v5", "all"):
-            train_v5(category, device)
+        for version, train_fn in trainers.items():
+            if args.version not in (version, "all"):
+                continue
+            train_fn(category, device)
+            # Önceki modelin önbellekte tutulan GPU belleğini bırak; aksi halde sonraki
+            # sürüm 4 GB'ı aşıp sistem RAM'ine taşar ve eğitim çok yavaşlar.
+            gc.collect()
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
 
 
 if __name__ == "__main__":

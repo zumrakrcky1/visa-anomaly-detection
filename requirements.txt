@@ -15,3 +15,4 @@ jupyter
 ipykernel
 ipywidgets
 tqdm
+pytest
