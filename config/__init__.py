@@ -1,4 +1,5 @@
 from .config import (
+    AE_BATCH_SIZE,
     AE_MAIN_VARIANT,
     ALL_VISA_CATEGORIES,
     BATCH_SIZE,

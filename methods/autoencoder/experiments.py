@@ -1,6 +1,7 @@
 """Kontrollü ablasyon deneyleri (Mimari örnekleme ve Loss fonksiyonu karşılaştırmaları)."""
 
 import copy
+import gc
 import time
 from pathlib import Path
 from typing import Callable
@@ -107,6 +108,10 @@ def _train_or_load_and_eval(
         labels_arr, np.array(scores), masks_arr, np.array(amaps), val_maps=np.array(val_maps)
     )
     metrics.update({"category": category, "method": tag, "split": SPLIT_MODE})
+    del model
+    gc.collect()
+    if device.type == "cuda":
+        torch.cuda.empty_cache()
 
     anom_idx = int(np.where(labels_arr == 1)[0][0])
     sample = {
@@ -211,3 +216,27 @@ def run_loss_experiment(
 
     df = save_metrics_csv(records, res_dir / "exp_loss.csv")
     return df, sample_outputs
+
+
+def main() -> None:
+    """Örnekleme ve kayıp fonksiyonu ablasyonlarını sırayla çalıştırır.
+
+    Kullanım:
+        python -m methods.autoencoder.experiments
+    """
+    from common.utils import get_device, set_seed
+
+    set_seed()
+    device = get_device()
+    df_sampling, _ = run_sampling_experiment(device)
+    print("
+=== Pooling / Downsampling / Upsampling ===")
+    print(df_sampling[["category", "method", "image_auroc", "pixel_auroc", "aupro", "dice"]].to_string(index=False))
+    df_loss, _ = run_loss_experiment(device)
+    print("
+=== Kayıp Fonksiyonu ===")
+    print(df_loss[["category", "method", "image_auroc", "pixel_auroc", "aupro", "dice"]].to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

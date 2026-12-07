@@ -70,6 +70,9 @@ PIXEL_THRESHOLD_QUANTILE = 0.99
 AUPRO_FPR_LIMIT = 0.3
 
 # Autoencoder eğitim hiperparametreleri
+# 4 GB GPU'da batch 32 (V3: ~3.4 GB) belleği taşırıp Windows sürücüsünün sistem RAM'ine
+# taşmasına (sysmem fallback, ~10x yavaşlama) yol açıyordu; 16 hem sığar hem görüntü başına daha hızlıdır.
+AE_BATCH_SIZE = 16
 NUM_EPOCHS = 100
 PATIENCE = 15
 LEARNING_RATE = 0.0003
