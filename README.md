@@ -1,71 +1,95 @@
-# VisA Endüstriyel Anomali Tespiti Projesi
+# VisA Endüstriyel Anomali Tespiti
 
-Bu proje, **VisA** veri seti üzerinde üç farklı anomali tespiti yöntemini (**ConvAutoencoder**, **PaDiM**, **PatchCore**) ortak veri, bölme ve değerlendirme standartlarıyla karşılaştırmak için hazırlanmıştır.
+**VisA** veri setinin üç kategorisinde (`capsules`, `pipe_fryum`, `pcb1`) üç anomali tespiti yöntemini aynı veri bölmesi ve aynı metriklerle karşılaştırır:
 
-## Proje Klasör Yapısı
+| Yöntem | Fikir | Eğitim |
+|---|---|---|
+| **Autoencoder** (V1–V5) | Normal görüntüyü (veya CNN özelliklerini) yeniden üretmeyi öğrenir; yeniden üretim hatası anomali skorudur | Gradyanla eğitilir |
+| **PaDiM** (Defard vd., 2020) | Her piksel konumu için ResNet18 özelliklerinin Gauss dağılımı; Mahalanobis uzaklığı skordur | Ağ donuk, yalnızca μ/Σ kestirilir |
+| **PatchCore** (Roth vd., 2022) | WideResNet50 patch özelliklerinden coreset memory bank; en yakın komşu uzaklığı skordur | Ağ donuk, yalnızca memory bank oluşturulur |
+
+## Klasör Yapısı
 
 ```text
-derin_ö_proje/
-├── Untitled9.ipynb            # İlk baseline deney notebook'u (referans)
-├── requirements.txt           # Ortak Python paketleri (CUDA cu121 dahil)
-├── README.md
-├── config/
-│   └── config.py              # Ortak yollar, kategoriler, seed, split oranları
+visa-anomaly-detection/
+├── config/config.py            # Yollar, kategoriler, seed, bölme modu, eşik ve coreset ayarları
 ├── common/
-│   ├── dataset.py             # VisA dosya keşfi, train/val/test bölme, Dataset sınıfları
-│   ├── data_loader.py         # Transform ve DataLoader oluşturma
-│   ├── metrics.py             # Image AUROC, Pixel AUROC, Dice, IoU, CSV kayıt
-│   ├── visualization.py       # Loss eğrisi, anomaly map overlay, yöntem karşılaştırması
-│   └── utils.py               # Seed sabitleme, GPU/CPU cihaz seçimi, klasör yardımcıları
+│   ├── dataset.py              # Resmî/özel bölme (get_category_split), Dataset sınıfları
+│   ├── data_loader.py          # Transform ve DataLoader oluşturma
+│   ├── metrics.py              # Image/Pixel AUROC, AP, AUPRO, Dice, IoU, eşik seçimi
+│   ├── visualization.py        # Loss eğrisi, anomaly map overlay, karşılaştırma grafikleri
+│   └── utils.py                # Seed, cihaz seçimi, bölmeye göre checkpoint/result klasörleri
 ├── methods/
-│   ├── autoencoder/           # 1. Yöntem: ConvAutoencoder (model, anomaly_map, train, test)
-│   ├── padim/                 # 2. Yöntem: PaDiM çalışma alanı
-│   └── patchcore/             # 3. Yöntem: PatchCore çalışma alanı
-├── data/                      # İsteğe bağlı data/VisA/ konumu (kök VisA/ da otomatik algılanır)
-├── checkpoints/               # Eğitilen model ağırlıkları (yöntem bazlı)
-└── results/                   # Grafikler, örnek çıktılar ve metrik CSV dosyaları
+│   ├── autoencoder/            # V1 ConvAE, V3 ResAE, V4 FeatureAE, V5 DenoisingAE + ablasyonlar
+│   ├── padim/                  # model, anomaly_map, train, test, padim.ipynb
+│   └── patchcore/              # model, anomaly_map, train, test, patchcore.ipynb
+├── compare_methods.py          # Üç yöntemin sonuçlarını tek tablo/grafikte birleştirir
+├── notebooks/                  # İlk Colab baseline notebook'u (arşiv)
+├── data/VisA/                  # Veri seti (git'e eklenmez)
+├── checkpoints/<yöntem>/<bölme>/
+└── results/<yöntem>/<bölme>/   # metrics.csv, örnek görseller; results/comparison/<bölme>/
 ```
 
-## Kurulum (Yeni Bilgisayarda)
+## Kurulum
 
-1. Proje klasöründe sanal ortam oluşturun:
-   ```powershell
-   python -m venv .venv
-   ```
-2. Sanal ortamı aktive edin ve paketleri kurun:
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   pip install --upgrade pip
-   pip install -r requirements.txt
-   ```
-3. GPU doğrulaması yapın:
-   ```powershell
-   .\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
-   ```
-4. VisA veri setini proje kökündeki `VisA/` veya `data/VisA/` klasörüne çıkarın.
-
-## Çalıştırma (Jupyter Notebook veya Terminal)
-
-Her ekip üyesi kendi klasörü altındaki `.ipynb` dosyasını VS Code'da hücre hücre çalıştırabilir (kernel: `anomaly-venv`):
-- **Autoencoder:** `methods/autoencoder/autoencoder.ipynb`
-- **PaDiM:** `methods/padim/padim.ipynb`
-- **PatchCore:** `methods/patchcore/patchcore.ipynb`
-
-İsterseniz aynı işlemleri terminalden `.py` betikleri olarak da çalıştırabilirsiniz:
-
-### Autoencoder
 ```powershell
-.\.venv\Scripts\python.exe -m methods.autoencoder.train
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+VisA veri setini (`VisA_20220922.tar`) `data/VisA/` altına çıkarın. `data/VisA/split_csv/1cls.csv` dosyası resmî bölme için gereklidir.
+
+## Çalıştırma
+
+Tüm komutlar proje kökünden çalıştırılır:
+
+```powershell
+# 1) Autoencoder (V1, V3, V4, V5) eğitimi ve tüm varyantların değerlendirmesi
+.\.venv\Scripts\python.exe -m methods.autoencoder.train --version all
 .\.venv\Scripts\python.exe -m methods.autoencoder.test
+
+# 2) PaDiM
+.\.venv\Scripts\python.exe -m methods.padim.train
+.\.venv\Scripts\python.exe -m methods.padim.test
+
+# 3) PatchCore
+.\.venv\Scripts\python.exe -m methods.patchcore.train
+.\.venv\Scripts\python.exe -m methods.patchcore.test
+
+# 4) Karşılaştırma tablosu ve grafikleri -> results/comparison/<bölme>/
+.\.venv\Scripts\python.exe -m compare_methods
 ```
 
-### PaDiM / PatchCore (Ekip Çalışma Alanları)
-Her ekip üyesi kendi klasörü altında (`methods/padim/` veya `methods/patchcore/`) geliştirme yaparken `config.config` ve `common.*` modüllerini ortak kullanır:
-```powershell
-.\.venv\Scripts\python.exe -m methods.padim.train
-.\.venv\Scripts\python.exe -m methods.patchcore.train
-```
+Aynı adımlar `methods/<yöntem>/<yöntem>.ipynb` notebook'larından hücre hücre de çalıştırılabilir. Autoencoder notebook'u keşif/ablasyon kaydıdır; raporlanan Autoencoder sonuçları `methods.autoencoder.test` ile üretilir.
+
+Autoencoder mimari (pooling/upsampling) ve kayıp fonksiyonu ablasyonları `methods/autoencoder/experiments.py` içindeki `run_sampling_experiment` ve `run_loss_experiment` fonksiyonlarıyla çalıştırılır.
 
 ## Ortak Değerlendirme Kuralları
-- Tüm yöntemler aynı `SEED = 42` ve aynı `Train (0.70) / Val (0.15) / Test (0.15 normal + tüm anomaly)` ayrımını kullanır.
-- Test değerlendirmeleri `common.metrics.evaluate_anomaly_detection` üzerinden **Image AUROC**, **Pixel AUROC**, **Dice** ve **IoU** metrikleriyle raporlanır.
+
+**Veri bölmesi** (`config.SPLIT_MODE`):
+- `"official"` (varsayılan): VisA'nın resmî 1-sınıf bölmesi (`split_csv/1cls.csv`). Test seti resmî testtir; sonuçlar literatürle karşılaştırılabilir. Resmî train normallerinin %15'i sabit seed ile validation'a ayrılır.
+- `"custom"`: Eski bölme. Normaller %70/%15/%15, tüm anomaliler teste girer.
+
+Checkpoint ve sonuçlar bölmeye göre ayrı klasörlere yazılır. Böylece bir bölmeyle eğitilmiş model, diğer bölmenin testinde (eğitim görüntülerini içerebilecek) yanlışlıkla kullanılamaz.
+
+| Kategori | Train | Validation | Test normal | Test anomali |
+|---|---:|---:|---:|---:|
+| capsules | 461 | 81 | 60 | 100 |
+| pipe_fryum | 382 | 68 | 50 | 100 |
+| pcb1 | 768 | 136 | 100 | 100 |
+
+**Metrikler** (`common.metrics.evaluate_anomaly_detection`):
+- **Image AUROC / Image AP:** görüntü düzeyinde normal/anomali ayrımı.
+- **Pixel AUROC / Pixel AP:** piksel düzeyinde konumlandırma. Anomali pikselleri çok az olduğu için AP daha ayırt edicidir.
+- **AUPRO:** Per-Region Overlap eğrisinin FPR ≤ 0.3 aralığındaki normalize alanı. Her anomali bölgesini eşit ağırlıkla sayar (MVTec AD/VisA standardı).
+- **Dice / IoU:** Eşik, test maskelerine bakılmadan **validation setindeki normal görüntülerin piksel skorlarının %99 yüzdeliğinden** seçilir (`PIXEL_THRESHOLD_QUANTILE`).
+- **Dice / IoU (oracle):** Test maskelerine göre en iyi eşikle hesaplanan üst sınır. Gerçek kullanımda bu eşik bilinemez; yalnızca bilgi amaçlı raporlanır.
+
+**Test bilgisi sızdırmama:** Hiçbir hiperparametre ve eşik test setine bakılarak seçilmez. Ana tabloda Autoencoder'ı temsil eden varyant `config.AE_MAIN_VARIANT` (V4_FeatureAE) ile önceden sabitlenmiştir. Test sonuçlarına göre ayarlanmış V4 harita parametreleri yalnızca `V4_FeatureAE_tuned_oracle` satırı olarak ablasyon tablosunda gösterilir.
+
+## Sonuçlar
+
+Güncel tablo `python -m compare_methods` ile `results/comparison/official/comparison.md` dosyasına yazılır.

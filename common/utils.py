@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from config.config import CHECKPOINTS_DIR, RESULTS_DIR, SEED
+from config.config import CHECKPOINTS_DIR, RESULTS_DIR, SEED, SPLIT_MODE
 
 
 def set_seed(seed: int = SEED) -> None:
@@ -15,7 +15,10 @@ def set_seed(seed: int = SEED) -> None:
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
-        torch.backends.cudnn.benchmark = True
+    # benchmark=True her çalıştırmada farklı konvolüsyon algoritması seçebildiği için
+    # sonuçları tekrarlanamaz kılıyordu; deterministik mod tercih edilir.
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
 
 
 def get_device(verbose: bool = True) -> torch.device:
@@ -34,8 +37,13 @@ def ensure_dir(path: str | Path) -> Path:
     return p
 
 
-def get_method_dirs(method_name: str) -> tuple[Path, Path]:
-    """Bir yöntem için (checkpoint_dir, result_dir) klasörlerini oluşturup döndürür."""
-    ckpt_dir = ensure_dir(CHECKPOINTS_DIR / method_name)
-    res_dir = ensure_dir(RESULTS_DIR / method_name)
+def get_method_dirs(method_name: str, split_mode: str = SPLIT_MODE) -> tuple[Path, Path]:
+    """Bir yöntem için (checkpoint_dir, result_dir) klasörlerini oluşturup döndürür.
+
+    Klasörler bölme moduna göre ayrılır (ör. checkpoints/padim/official/). Böylece bir bölmeyle
+    eğitilmiş model, eğitim görüntülerini içerebilen diğer bölmenin testinde yanlışlıkla
+    kullanılamaz.
+    """
+    ckpt_dir = ensure_dir(CHECKPOINTS_DIR / method_name / split_mode)
+    res_dir = ensure_dir(RESULTS_DIR / method_name / split_mode)
     return ckpt_dir, res_dir

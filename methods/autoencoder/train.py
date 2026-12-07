@@ -18,8 +18,8 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
-from config.config import BATCH_SIZE, CATEGORIES, DATASET_ROOT, IMAGE_SIZE, LEARNING_RATE, NUM_EPOCHS, PATIENCE, PIN_MEMORY, SEED, TEST_RATIO, TRAIN_RATIO, VAL_RATIO
-from common.dataset import get_normal_images, split_normal_images
+from config.config import BATCH_SIZE, CATEGORIES, IMAGE_SIZE, LEARNING_RATE, NUM_EPOCHS, PATIENCE, PIN_MEMORY
+from common.dataset import get_category_split
 from common.utils import get_device, get_method_dirs, set_seed
 from common.visualization import plot_training_curves
 from methods.autoencoder.losses import CombinedReconstructionLoss
@@ -51,10 +51,8 @@ class CachedNormalTensorDataset(Dataset):
 
 
 def _build_cached_loaders(category: str, batch_size: int = BATCH_SIZE) -> tuple[DataLoader, DataLoader]:
-    normal_paths = get_normal_images(category, dataset_root=DATASET_ROOT)
-    train_paths, val_paths, _ = split_normal_images(
-        normal_paths, train_ratio=TRAIN_RATIO, val_ratio=VAL_RATIO, test_ratio=TEST_RATIO, seed=SEED
-    )
+    # Tüm yöntemlerle aynı bölme (config.SPLIT_MODE); test görüntüleri burada hiç yüklenmez.
+    train_paths, val_paths, _ = get_category_split(category)
     train_ds = CachedNormalTensorDataset(train_paths, image_size=IMAGE_SIZE, augment=True)
     val_ds = CachedNormalTensorDataset(val_paths, image_size=IMAGE_SIZE, augment=False)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=0, pin_memory=PIN_MEMORY)

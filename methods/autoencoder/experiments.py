@@ -10,7 +10,7 @@ import pandas as pd
 import torch
 import torch.nn as nn
 
-from config.config import CATEGORIES, PIN_MEMORY, SEED
+from config.config import CATEGORIES, PIN_MEMORY, SEED, SPLIT_MODE
 from common.data_loader import prepare_category_dataloaders
 from common.metrics import evaluate_anomaly_detection, save_metrics_csv
 from common.utils import ensure_dir, get_method_dirs
@@ -95,8 +95,18 @@ def _train_or_load_and_eval(
         scores.append(sc)
         amaps.append(amap)
 
-    metrics = evaluate_anomaly_detection(labels_arr, np.array(scores), masks_arr, np.array(amaps))
-    metrics.update({"category": category, "method": tag})
+    # Dice/IoU eşiği için validation (yalnızca normal) haritaları
+    val_maps = []
+    with torch.no_grad():
+        for x, _ in val_loader:
+            recs_v = model(x.to(device, non_blocking=PIN_MEMORY)).cpu()
+            for i in range(x.size(0)):
+                val_maps.append(compute_reconstruction_residual(x[i], recs_v[i], mode="v2_smooth")[0])
+
+    metrics = evaluate_anomaly_detection(
+        labels_arr, np.array(scores), masks_arr, np.array(amaps), val_maps=np.array(val_maps)
+    )
+    metrics.update({"category": category, "method": tag, "split": SPLIT_MODE})
 
     anom_idx = int(np.where(labels_arr == 1)[0][0])
     sample = {

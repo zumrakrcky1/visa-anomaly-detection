@@ -7,7 +7,7 @@ Kullanım:
 import numpy as np
 import torch
 
-from config.config import CATEGORIES, IMAGE_SIZE, PIN_MEMORY
+from config.config import CATEGORIES, IMAGE_SIZE, PIN_MEMORY, SPLIT_MODE
 from common.data_loader import IMAGENET_MEAN, IMAGENET_STD, prepare_category_dataloaders
 from common.metrics import evaluate_anomaly_detection, save_metrics_csv
 from common.utils import get_device, get_method_dirs, set_seed
@@ -49,6 +49,13 @@ def evaluate_category(
         augment_train=False,
     )
 
+    # Dice/IoU eşiği yalnızca validation (normal) görüntülerinin haritalarından seçilir.
+    val_maps = []
+    for images, _ in loaders["val"]:
+        embedding = model(images.to(device, non_blocking=PIN_MEMORY))
+        val_maps.append(compute_padim_anomaly_maps(embedding, mean, cov_inv, image_size=IMAGE_SIZE)[0])
+    val_maps = np.concatenate(val_maps)
+
     labels, image_scores, gt_masks, anomaly_maps = [], [], [], []
     vis_saved = 0
 
@@ -81,12 +88,12 @@ def evaluate_category(
         image_scores=np.array(image_scores),
         gt_masks=np.array(gt_masks),
         anomaly_maps=np.array(anomaly_maps),
+        val_maps=val_maps,
     )
-    metrics["method"] = "padim"
-    metrics["category"] = category
+    metrics.update({"method": "padim", "category": category, "split": SPLIT_MODE})
     print(
         f"[{category}] Image AUROC: {metrics['image_auroc']:.4f} | "
-        f"Pixel AUROC: {metrics['pixel_auroc']:.4f} | "
+        f"Pixel AUROC: {metrics['pixel_auroc']:.4f} | AUPRO: {metrics['aupro']:.4f} | "
         f"Dice: {metrics['dice']:.4f} | IoU: {metrics['iou']:.4f}"
     )
     return metrics

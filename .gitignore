@@ -35,3 +35,6 @@ results/**/*.csv
 # İşletim sistemi dosyaları
 .DS_Store
 Thumbs.db
+
+# Çalıştırma logları
+logs/

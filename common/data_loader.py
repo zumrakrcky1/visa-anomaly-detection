@@ -11,16 +11,13 @@ from config.config import (
     NUM_WORKERS,
     PIN_MEMORY,
     SEED,
-    TEST_RATIO,
-    TRAIN_RATIO,
+    SPLIT_MODE,
     VAL_RATIO,
 )
 from .dataset import (
     VisAEvalDataset,
     VisAReconstructionDataset,
-    build_test_samples,
-    get_normal_images,
-    split_normal_images,
+    get_category_split,
 )
 
 IMAGENET_MEAN = (0.485, 0.456, 0.406)
@@ -75,26 +72,23 @@ def prepare_category_dataloaders(
     image_size: int = IMAGE_SIZE,
     normalize_imagenet: bool = False,
     augment_train: bool = True,
-    train_ratio: float = TRAIN_RATIO,
+    split_mode: str = SPLIT_MODE,
     val_ratio: float = VAL_RATIO,
-    test_ratio: float = TEST_RATIO,
     seed: int = SEED,
     dataset_root: Path = DATASET_ROOT,
 ) -> dict:
-    """Seçilen kategori için train / val / test DataLoader sözlüğü döndürür."""
-    normal_paths = get_normal_images(category, dataset_root=dataset_root)
-    train_paths, val_paths, test_normal_paths = split_normal_images(
-        normal_paths,
-        train_ratio=train_ratio,
-        val_ratio=val_ratio,
-        test_ratio=test_ratio,
-        seed=seed,
-    )
-    test_samples = build_test_samples(
+    """Seçilen kategori için train / val / test DataLoader sözlüğü döndürür.
+
+    Bölme `common.dataset.get_category_split` ile yapılır (varsayılan: resmî VisA bölmesi).
+    """
+    train_paths, val_paths, test_samples = get_category_split(
         category,
-        test_normal_paths=test_normal_paths,
+        split_mode=split_mode,
+        val_ratio=val_ratio,
+        seed=seed,
         dataset_root=dataset_root,
     )
+    test_normal_count = sum(1 for _, label, _ in test_samples if label == 0)
 
     train_tf, eval_tf, mask_tf = get_transforms(
         image_size=image_size,
@@ -138,11 +132,11 @@ def prepare_category_dataloaders(
         "val": val_loader,
         "test": test_loader,
         "counts": {
-            "total_normal": len(normal_paths),
+            "split_mode": split_mode,
             "train": len(train_ds),
             "val": len(val_ds),
-            "test_normal": len(test_normal_paths),
-            "test_anomaly": len(test_ds) - len(test_normal_paths),
+            "test_normal": test_normal_count,
+            "test_anomaly": len(test_ds) - test_normal_count,
             "test_total": len(test_ds),
         },
     }

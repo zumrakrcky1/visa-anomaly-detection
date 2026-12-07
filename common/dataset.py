@@ -1,5 +1,6 @@
 """VisA veri seti dosya keşfi, train/val/test bölme ve Dataset sınıfları."""
 
+import csv
 import os
 import random
 from pathlib import Path
@@ -10,7 +11,15 @@ from PIL import Image
 import torch
 from torch.utils.data import Dataset
 
-from config.config import DATASET_ROOT, SEED, TEST_RATIO, TRAIN_RATIO, VAL_RATIO
+from config.config import (
+    DATASET_ROOT,
+    OFFICIAL_SPLIT_CSV,
+    SEED,
+    SPLIT_MODE,
+    TEST_RATIO,
+    TRAIN_RATIO,
+    VAL_RATIO,
+)
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp")
 
@@ -47,19 +56,15 @@ def find_ground_truth_mask(
     if not mask_dir.exists():
         return None
 
+    # Yalnızca birebir dosya adı eşleşmesi kabul edilir. (Eski alt-dize eşleşmesi "01" görüntüsüne
+    # "010" maskesini verebiliyordu; eşleşme yoksa maske boş sayılır ve uyarı verilir.)
     image_stem = Path(image_path).stem
     for ext in (".png", ".jpg", ".jpeg", ".bmp"):
         candidate = mask_dir / f"{image_stem}{ext}"
         if candidate.exists():
             return str(candidate)
 
-    for mask_file in sorted(mask_dir.iterdir()):
-        if not mask_file.is_file():
-            continue
-        mask_stem = mask_file.stem
-        if image_stem in mask_stem or mask_stem in image_stem:
-            return str(mask_file)
-
+    print(f"[UYARI] Maske bulunamadı: {image_path}")
     return None
 
 
@@ -101,6 +106,75 @@ def build_test_samples(
         mask_path = find_ground_truth_mask(anom_path, category, dataset_root=dataset_root)
         samples.append((anom_path, 1, mask_path))
     return samples
+
+
+def load_official_split(
+    category: str,
+    dataset_root: Path = DATASET_ROOT,
+    csv_path: Path = OFFICIAL_SPLIT_CSV,
+) -> tuple[list[str], list[tuple[str, int, Optional[str]]]]:
+    """VisA resmî 1-sınıf bölmesini (1cls.csv) okur.
+
+    Returns:
+        train_normal_paths: resmî train bölümündeki normal görüntüler (sıralı).
+        test_samples: resmî test bölümü için (image_path, label, mask_path) listesi.
+    """
+    csv_path = Path(csv_path)
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Resmî bölme dosyası bulunamadı: {csv_path}")
+
+    root = Path(dataset_root)
+    train_paths: list[str] = []
+    test_samples: list[tuple[str, int, Optional[str]]] = []
+    with open(csv_path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["object"] != category:
+                continue
+            image_path = str(root / row["image"])
+            if row["split"] == "train":
+                if row["label"] != "normal":
+                    raise ValueError(f"Resmî train bölümünde anomali beklenmiyordu: {row}")
+                train_paths.append(image_path)
+            elif row["split"] == "test":
+                is_anomaly = row["label"] == "anomaly"
+                mask_path = str(root / row["mask"]) if is_anomaly and row["mask"] else None
+                test_samples.append((image_path, int(is_anomaly), mask_path))
+
+    if not train_paths or not test_samples:
+        raise ValueError(f"'{category}' kategorisi resmî bölmede bulunamadı: {csv_path}")
+    # Normaller önce gelsin (custom bölmeyle aynı sıra), her grup kendi içinde sıralı.
+    test_samples.sort(key=lambda s: (s[1], s[0]))
+    return sorted(train_paths), test_samples
+
+
+def get_category_split(
+    category: str,
+    split_mode: str = SPLIT_MODE,
+    val_ratio: float = VAL_RATIO,
+    seed: int = SEED,
+    dataset_root: Path = DATASET_ROOT,
+) -> tuple[list[str], list[str], list[tuple[str, int, Optional[str]]]]:
+    """Tüm yöntemlerin kullandığı tek bölme noktası: (train_paths, val_paths, test_samples).
+
+    - "official": resmî test aynen kullanılır; resmî train normallerinin val_ratio kadarı
+      sabit seed ile validation'a ayrılır (early stopping ve eşik seçimi için).
+    - "custom": normaller TRAIN/VAL/TEST_RATIO ile bölünür, tüm anomaliler teste girer.
+    Validation yalnızca normal görüntü içerir; test bilgisi hiçbir ayarda kullanılmaz.
+    """
+    if split_mode == "official":
+        official_train, test_samples = load_official_split(category, dataset_root=dataset_root)
+        shuffled = list(official_train)
+        random.Random(seed).shuffle(shuffled)
+        n_val = int(round(len(shuffled) * val_ratio))
+        return sorted(shuffled[n_val:]), sorted(shuffled[:n_val]), test_samples
+
+    if split_mode == "custom":
+        normal_paths = get_normal_images(category, dataset_root=dataset_root)
+        train_paths, val_paths, test_normal_paths = split_normal_images(normal_paths, seed=seed)
+        test_samples = build_test_samples(category, test_normal_paths, dataset_root=dataset_root)
+        return train_paths, val_paths, test_samples
+
+    raise ValueError(f"Bilinmeyen SPLIT_MODE: {split_mode!r} ('official' veya 'custom' olmalı)")
 
 
 class VisAReconstructionDataset(Dataset):
