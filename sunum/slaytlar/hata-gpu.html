@@ -1,0 +1,31 @@
+<section id="hata-gpu">
+<div class="head">
+<p class="eyebrow">HATA 7 · NEDEN BU KADAR YAVAŞ?</p>
+<h2>Ekran kartının belleği sessizce taşıyordu</h2>
+</div>
+<div class="split" style="gap:56px;">
+<div class="col" style="flex:none;width:700px;gap:20px;">
+<p style="font-size:27px;"><b style="color:#14213D;">Belirti:</b> Bir eğitim turu (epoch) 49 saniye sürüyordu; ekip arkadaşımızın kayıtlarında benzer modeller 3–7 saniye.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">İlk şüphe yanlış çıktı:</b> Tekrarlanabilirlik ayarını (cudnn) suçladık; ölçünce üç ayarın hızı neredeyse aynıydı.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">Asıl neden:</b> 4 GB'lık kartta batch 32 ile bellek sınıra dayanıyordu (tek bir modelde 3,35 GB ölçtük); önceki modelin belleği de bırakılmıyordu. Dolan bellek sistem RAM'ine taşındı ve her şey yavaşladı.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">Çözüm:</b> Batch 16 ve modeller arasında belleği boşaltmak.</p>
+</div>
+<div class="col" style="gap:32px;">
+<div class="row" style="gap:32px;align-items:center;">
+<div class="col" style="flex:none;gap:4px;"><p class="big" style="font-size:120px;">49 sn</p><p class="caption">önce · V4, bir epoch</p></div>
+<p class="arrow-txt">→</p>
+<div class="col" style="flex:none;gap:4px;"><p class="big accent-num" style="font-size:120px;">6 sn</p><p class="caption">sonra · yaklaşık 8 kat hızlı</p></div>
+</div>
+<div class="code">
+<p class="ctitle">config/config.py · methods/autoencoder/train.py</p>
+<p class="ln good">AE_BATCH_SIZE = 16  <span class="cm"># 32 iken bellek 4 GB sınırına dayandı</span></p>
+<p class="ln">&#160;</p>
+<p class="ln">train_fn(category, device)</p>
+<p class="ln cm"># önceki modelin belleğini bırak</p>
+<p class="ln good">gc.collect()</p>
+<p class="ln good">torch.cuda.empty_cache()</p>
+</div>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

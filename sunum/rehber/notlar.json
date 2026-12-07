@@ -1,0 +1,118 @@
+{
+  "cover": {
+    "baslik": "Kusuru hiç görmeden kusuru bulmak",
+    "not": "Bu sunumda bir fabrikanın kalite kontrol işini bilgisayara nasıl yaptırabileceğimizi anlatacağız. Sağdaki kart bir sensör kartı; sol taraftaki ultrason alıcısı erimiş. Kırmızı çizgi kusurun yerini gösteriyor. Amacımız, bilgisayarın böyle bir kusuru daha önce hiç kusurlu örnek görmeden bulabilmesi. Görüntüler VisA veri setinden (Amazon, CC BY 4.0)."
+  },
+  "problem": {
+    "baslik": "Fabrikada her ürünü bir insan gözü kontrol ediyor",
+    "not": "Önce problemi tanıyalım. Fabrikalarda kalite kontrol hâlâ büyük ölçüde insan gözüyle yapılıyor. İnsan yorulur, bant hızına yetişemez ve iki kişi aynı ürüne farklı karar verebilir. Sağda aynı tip iki sensör kartı görüyorsunuz: biri kusursuz, diğerinde sol alıcı erimiş. Biz bu ayrımı bir derin öğrenme modeline yaptırmak istiyoruz: hem kusurlu ürünü ayırsın, hem de kusurun yerini göstersin."
+  },
+  "neden-zor": {
+    "baslik": "Kusur nadir, her seferinde farklı ve çok küçük",
+    "not": "Neden normal bir sınıflandırıcı eğitmiyoruz? Üç sebep var. Birincisi kusurlu örnek çok az: bizim kategorilerimizde her yedi normale bir kusurlu düşüyor, gerçek fabrikada bu oran çok daha uç. İkincisi her kusur farklı; yarın hiç görmediğimiz bir kusur çıkabilir. Üçüncüsü kusurlar minicik: kusurlu alan görüntünün ortanca değerle binde bir buçuğu kadar. Bu yüzden bu alanda yaygın fikir şu: modele sadece normal ürünleri öğret, normale benzemeyeni şüpheli say. Buna anomali tespiti diyoruz. Sayılar kendi veri bölmemizdeki maskelerden hesaplandı."
+  },
+  "neden-bu-proje": {
+    "baslik": "Gerçek bir sanayi sorunu, üç farklı yaklaşım",
+    "not": "Bu konuyu seçmemizin üç nedeni var. Birincisi gerçek bir karşılığı olması: kalite kontrol fabrikaya kolayca taşınabilen bir uygulama. İkincisi aynı problemi üç çok farklı fikirle çözüp karşılaştırabilmek. Üçüncüsü VisA'nın zorlu ve yeni bir veri seti olması. Veri setinin 12 kategorisinden üçünü özellikle farklı zorluklar taşıdıkları için seçtik: kapsüller her görüntüde farklı yerde duruyor, cips tek ve sabit duruyor, sensör kartı ise karmaşık ve parlak yüzeyli. Bu seçim sonuçları yorumlarken çok işimize yarayacak."
+  },
+  "onceki-calisma": {
+    "baslik": "VisA makalesi bize hem veriyi hem kuralları verdi",
+    "not": "Bu konuda sıfırdan başlamadık. Kullandığımız veri setini, Amazon'daki bir ekip 2022'de ECCV konferansında yayımladığı bu makaleyle tanıttı; başlığa tıklayarak makaleye ulaşabilirsiniz. Makale bize iki şey verdi: on iki ürün türünden on binden fazla, kusurları piksel piksel işaretlenmiş görüntü ve bunların nasıl eğitim ve teste bölüneceğine dair bir kural. Bizim kullandığımız resmî bölme bu kural. Makalenin asıl katkısı aslında ağı “farkı bul” oyunuyla önceden eğitmek; PaDiM ve PatchCore gibi hazır yöntemleri bu fikri sınamak için kullanmışlar. Bizim için yol gösterici üç bulguları var. Birincisi, eski veri setinde yüzde doksan yedinin üstünde başarı gösteren PaDiM, VisA'da yüzde doksanın altına düşüyor; yani bu veri seti gerçekten zor. İkincisi, kapsül gibi dağınık, çok nesneli ürünler en zor kategori; PaDiM kapsüllerde 0,66'da kalıyor. Üçüncüsü, piksel düzeyinde AUROC yüzde doksan beşi geçse bile kusurlu pikselleri yakalama başarısı yüzde onun altında kalabiliyor. Bu son bulgu, ölçüm konusunda neden bu kadar titiz davrandığımızı da açıklıyor."
+  },
+  "bizim-katki": {
+    "baslik": "Aynı veri, farklı soru, daha geniş ölçüm",
+    "not": "Peki biz onlardan farklı olarak ne yaptık? Aynı veriyi ve aynı bölme kuralını kullandık, ama farklı bir soru sorduk. Makale, özel bir ön-eğitimin tespiti iyileştirip iyileştirmediğine bakıyordu; biz ise birbirinden çok farklı üç yaklaşımdan hangisinin hangi tür üründe iyi olduğunu sorduk. Makalede kullanılan PaDiM ve PatchCore'u biz kendi kodumuzla yazdık ve bunlara beş sürümlük bir Autoencoder ailesi ekledik. Onlar on iki kategoriyi büyük ağlarla çalıştırdı; biz birbirinden çok farklı üç kategoriyi seçip dört gigabaytlık bir dizüstü ekran kartında, daha hafif ağlarla çalıştık. Ölçümü genişlettik: yalnızca kusurlu ürünü bulmayı değil, kusurun yerini ve sınırını da ölçtük. Makale eşik gerektirmeyen ölçütler kullandığı için hiç eşik seçmemiş; biz sınır çizmeyi de ölçtüğümüz için bir eşik gerekti ve onu test verisine hiç bakmadan seçtik. Makale kapsüllerin en zor kategori olduğunu tespit ediyor; biz ısı haritalarıyla bunun nedenini gösterdik. Son olarak bir tutarlılık kontrolü: PaDiM için bizim sonuçlarımız makaleyle aynı mertebede; kapsüller iki çalışmada da en zor kategori. Bu, uygulamamızın doğru çalıştığına dair güven veriyor."
+  },
+  "makale-kiyas": {
+    "baslik": "PaDiM: makalenin sonuçları ve bizimkiler",
+    "not": "Makaleyle sayı sayı karşılaştıralım. Makale, kategori bazında sonuçları yalnızca PaDiM için veriyor; bu yüzden karşılaştırmayı PaDiM üzerinden yapıyoruz. Lacivert çubuklar makalenin sonuçları, turuncu çubuklar bizimki. Soldaki grafik kusurlu ürünü bulma başarısı. Üç kategoride de biz biraz gerideyiz; bunun beklenen bir nedeni var: makale daha büyük bir ağ, ResNet-50, kullanıyor; biz dizüstü ekran kartımıza sığması için ResNet18 kullandık. Asıl önemli olan sıralamanın aynı olması: iki çalışmada da kapsüller açık ara en zor kategori. Sağdaki grafik kusurun yerini bulma başarısı; burada biz biraz öndeyiz. Ama bunu bir üstünlük olarak sunmuyoruz, çünkü görüntü çözünürlüğü ve değerlendirme ayrıntıları iki çalışmada farklı. Bu grafiğin bize söylediği şu: kendi yazdığımız PaDiM, literatürdeki sonuçlarla aynı mertebede çalışıyor, yani diğer sonuçlarımıza da güvenebiliriz."
+  },
+  "fikir": {
+    "baslik": "Üç yöntem de aynı soruyu sorar: “Bu, normale benziyor mu?”",
+    "not": "Yöntemlerin ayrıntısına girmeden önce hepsinin ortak iskeletini görelim. Model, kusurlu örnek görmeden, sadece normal ürünlerle hazırlanıyor. Test sırasında görüntünün her parçasına “normalden ne kadar farklı” diye bir puan veriyor. Bundan iki çıktı çıkıyor: tek bir sayı olan anomali skoru, yani ürün kusurlu mu; ve her piksel için puan içeren anomali haritası, yani kusur nerede. Üç yöntemin farkı, bu “normalden ne kadar farklı” sorusunu nasıl ölçtükleri. Sonunda bir eşik seçmemiz gerekiyor; bu eşiği yanlış yerden seçmek projede bulduğumuz hatalardan biriydi."
+  },
+  "yontem-ae": {
+    "baslik": "Autoencoder: yalnızca normali çizebilen ressam",
+    "not": "İlk yöntem Autoencoder. Bunu bir ressama benzetebiliriz: ona binlerce normal ürün gösterip “bunu küçük bir özete sıkıştır, sonra tekrar çiz” diyoruz. Ressam sadece normal ürün gördüğü için, kusurlu bir ürünü çizerken kusuru da normalmiş gibi çiziyor. Orijinal görüntü ile çizim arasındaki fark, kusurun yeri oluyor. En iyi sürümümüz V4'te ressam pikselleri değil, hazır eğitilmiş bir ağın (ResNet18) çıkardığı özellikleri çiziyor; bu, parlama ve gölge gibi önemsiz farklara karşı onu çok daha dayanıklı yapıyor. Koddaki iki kısım: eğitimde hata fonksiyonu, testte ise fark haritası. Görüntü skoru haritanın en yüksek yüzde birlik kısmının ortalaması. Kod okunabilirlik için sadeleştirildi."
+  },
+  "yontem-padim": {
+    "baslik": "PaDiM: her nokta için “normal” neye benzer?",
+    "not": "İkinci yöntem PaDiM. Burada hiçbir ağ eğitilmiyor. Hazır bir ağın gördüğü özellikleri alıp görüntünün her noktası için bir istatistik özeti çıkarıyoruz: normal ürünlerde bu noktada ortalama ne görülüyor ve ne kadar değişkenlik var. Test sırasında her noktanın bu özetten ne kadar saptığını ölçüyoruz; buna Mahalanobis uzaklığı deniyor, yani değişkenliği hesaba katan bir uzaklık. Kovaryansa küçük bir 0.01 eklememiz, matrisin tersinin alınabilmesi için. Yöntem çok hızlı ama bir varsayımı var: nesne her görüntüde aynı yerde durmalı. Kapsüller gibi rastgele dağılmış nesnelerde bunun neden sorun olduğunu sonuçlarda göreceğiz."
+  },
+  "yontem-patchcore": {
+    "baslik": "PatchCore: normal parçaların hafızası",
+    "not": "Üçüncü yöntem PatchCore; bu da ağ eğitmiyor. Normal görüntüleri küçük yamalara bölüyor ve her yamanın özelliğini bir hafızada saklıyor. Sensör kartında bu hafıza 786 binden fazla yama demek, bu yüzden hafızayı en iyi temsil eden yüzde onluk kısma indiriyoruz. Bunu yapan döngü kodun üst kısmında: her adımda, şimdiye kadar seçilenlere en uzak yamayı ekliyor; böylece az sayıda yamayla tüm çeşitliliği kapsıyoruz. Test sırasında her yama için hafızadaki en benzer yamayı buluyoruz; ona olan uzaklık anomali puanı. Hiç benzeri yoksa kusur olma ihtimali yüksek. PaDiM'den en önemli farkı konumdan bağımsız olması. Bu yöntem başlangıçta projede yalnızca boş bir şablondu; bu çalışmada baştan yazıldı."
+  },
+  "olcum": {
+    "baslik": "Bir modelden üç ayrı şey bekliyoruz",
+    "not": "Başarıyı üç soruyla ölçtük. Birincisi kusurlu ürünü bulabiliyor mu: bunun için Image AUROC kullanıyoruz. Sezgisel anlamı şu: rastgele bir kusurlu ve bir normal ürün alırsanız, modelin kusurluya daha yüksek puan verme olasılığı. Yarım yazı tura demek, bir mükemmel demek. İkincisi kusurun yerini gösterebiliyor mu: AUPRO, her kusur bölgesinin ne kadarını yakaladığını ölçüyor ve küçük kusurları büyüklerle eşit sayıyor. Üçüncüsü kusurun sınırını ne kadar doğru çiziyor: Dice, tahmin edilen alanla gerçek kusurun örtüşmesi. Dice için bir eşik seçmek zorundayız; o eşiği nereden seçtiğimiz hatalar bölümünde önemli olacak."
+  },
+  "hatalar-giris": {
+    "baslik": "Ölçüm yanlışsa, sonuç ne kadar parlak görünürse görünsün anlamsızdır",
+    "not": "Şimdi sunumun belki de en öğretici kısmına geliyoruz: hatalar. Projede on bir hata bulup düzelttik. Bunların en tehlikelileri program çökmeden, hiçbir uyarı vermeden sonuçları yanlış ya da olduğundan iyi gösteren hatalardı. Bunları yakalamamızı sağlayan üç basit soru oldu: bu sayı mantıklı mı, sonuca ulaşırken test verisine bakıldı mı ve bu iş neden bu kadar yavaş. Sıradaki slaytlarda her birini, önce ve sonra koduyla birlikte göstereceğiz."
+  },
+  "hata-maske": {
+    "baslik": "Kusur maskeleri bilgisayara boş görünüyordu",
+    "not": "İlk hata “bu sayı mantıklı mı” sorusuyla yakalandı. Pikselleri değerlendiren metrikler ya hesaplanamıyordu ya da tam sıfır çıkıyordu; bu, hiçbir modelin gerçekçi bir sonucu olamaz. Sebebi şaşırtıcı derecede basitti: VisA'da kusurlu pikseller 255 ile değil 1 ile işaretli. Görüntüyü tensöre çeviren dönüşüm her değeri 255'e böldüğü için kusur pikselleri 0,004 oldu. Metrik ise 0,5'in üstünü kusur saydığından bilgisayar hiçbir pikseli kusurlu görmedi. Düzeltme tek satır: dönüşümden sonra sıfırdan büyük her pikseli kusur say. İlginç bir not: ekipte iki kişi bu hatayı birbirinden habersiz buldu ve düzeltmeleri Git'te çakıştı."
+  },
+  "hata-sizinti": {
+    "baslik": "Sınavdan önce cevap anahtarına bakmak: test sızıntısı",
+    "not": "İkinci grup hata en sinsi olanıydı: test sızıntısı. Bunu, öğrenciye sınavdan önce cevap anahtarını göstermeye benzetebiliriz; not yükselir ama artık hiçbir şey ölçmez. Kodda üç yerde test verisine bakılıyordu: kusur sınırı için eşik test maskelerinden seçiliyordu, en iyi Autoencoder sürümü test skoruna göre seçiliyordu ve V4'ün ayarları test sonuçlarına bakılarak yapılmıştı. Düzeltmede eşiği yalnızca normal validation görüntülerinden seçtik: normal piksellerin yüzde doksan dokuzunun altında kaldığı değer, yani normal ürünlerde yaklaşık yüzde bir yanlış alarm kabul ediyoruz. Ana sürümü de önceden sabitledik. İyi haber: teste göre ayarlama sadece binde beşlik bir kazanç sağlıyordu, yani eski sonuçlar büyük ölçüde gerçekti; ama bunu ancak düzeltince bilebildik."
+  },
+  "hata-bolme": {
+    "baslik": "Kendi veri bölmemiz kıyaslamayı imkânsız kılıyordu",
+    "not": "Üçüncü grup hata veri bölmesiyle ilgiliydi. Başta veriyi kendimiz yüzde yetmiş, on beş, on beş oranında bölmüştük. Bu, sonuçlarımızı makalelerdeki sayılarla kıyaslamamızı engelliyordu. Örneğin kapsüllerde biz 421 görüntüyle eğitip 91 normal görüntüyle test ediyorduk; resmî bölmede bu sayılar 461 ve 60. Resmî bölmeye geçerken gizli bir risk fark ettik: eski bölmeyle eğitilmiş modeller, eğitimde gördükleri görüntüleri yeni testte değerlendirebilirdi; bu da sonuçları hiçbir uyarı vermeden şişirirdi. Bu yüzden her bölmenin modellerini ayrı klasöre koyduk ve eğitim ile testin kesişmediğini her çalıştırmada kontrol eden otomatik testler yazdık."
+  },
+  "hata-gpu": {
+    "baslik": "Ekran kartının belleği sessizce taşıyordu",
+    "not": "Bu hata sonuçları bozmuyordu ama projeyi neredeyse durduruyordu. Bir eğitim turu 49 saniye sürüyordu; bu hızla tüm eğitim yarım günü bulacaktı, oysa ekip arkadaşımızın kayıtlarında benzer modeller birkaç saniyede bitiyordu. İlk tahminimiz, sonuçları tekrarlanabilir kılmak için açtığımız bir ayardı. Tahmin üzerine iş yapmak yerine ölçtük: üç ayarın hızı neredeyse aynı çıktı, yani suçlu o değildi. Asıl neden ekran kartının belleğiydi. Dört gigabaytlık kartta 32'lik paketle bellek sınıra dayanıyordu, bir modelde 3,35 gigabayt ölçtük, ve önceki modelin belleği bırakılmıyordu. Bellek dolunca Windows sürücüsü fazlasını sistem belleğine taşıyor ve bunu hiçbir uyarı vermeden yapıyor. Paket boyutunu 16'ya indirip modeller arasında belleği boşaltınca bir tur 49 saniyeden 6 saniyeye indi."
+  },
+  "hata-diger": {
+    "baslik": "Gözden kaçabilecek dört hata daha",
+    "not": "Son olarak dört küçük ama önemli hata. Maske eşleştirmede, dosya adı tam tutmazsa kısmi eşleşmeye düşen bir kod vardı; bu, “01” görüntüsüne “010” maskesini verebilirdi. Bir hız ayarı, aynı kodun her çalıştırmada biraz farklı sonuç vermesine yol açıyordu. Yazdığımız otomatik testler, kusursuz bir haritada AUPRO'nun yuvarlama yüzünden 1'i çok az aştığını yakaladı. Bir de kendi yorum hatamız vardı: test maskeleriyle seçilen “oracle” Dice'ın bir üst sınır olduğunu söylemiştik, ama bir sürümde gerçek Dice onu geçti. Sebebi, oracle eşiğin tüm pikselleri birlikte en iyilemesi, bizim Dice'ımızın ise görüntü başına ortalama olması. Bunların yanında eksik olan PatchCore'u, AUPRO metriğini, karşılaştırma betiğini ve otomatik testleri de tamamladık."
+  },
+  "sonuc-tespit": {
+    "baslik": "PatchCore genelde önde; dağınık kapsüllerde Autoencoder",
+    "not": "İlk sonuç grafiği, kusurlu ürünü bulma başarısı. Her kategori için üç çubuk var: mavi Autoencoder, turuncu PaDiM, yeşil PatchCore. Ortalamada PatchCore 0,90 ile önde, Autoencoder 0,89 ile çok yakın, PaDiM 0,80 ile geride. Ama kategori bazında bakınca ilginç bir şey görüyoruz: kapsüllerde sıralama değişiyor, Autoencoder 0,80 ile önde ve PaDiM 0,61 ile neredeyse yazı tura seviyesine yakın. Cips ve sensör kartında ise PatchCore 0,99 ve 0,97 ile çok güçlü. Kapsüllerde neden böyle olduğunu birazdan haritalara bakarak açıklayacağız. Bu sayıların literatürde VisA için bildirilen PatchCore sonuçlarıyla aynı mertebede olması, uygulamamızın doğru çalıştığına dair bir işaret."
+  },
+  "sonuc-konum": {
+    "baslik": "Aynı haritalar, üç ölçüt: biri her şeyi “iyi” gösteriyor",
+    "not": "İkinci soru: kusurun yerini doğru gösterebiliyor muyuz? Aynı ısı haritalarını üç farklı ölçütle değerlendirdik. Pixel AUROC'a bakarsanız üç yöntem de neredeyse kusursuz görünüyor. Ama bu yanıltıcı: bir görüntüdeki piksellerin yüzde doksan dokuzundan fazlası normal, ve normal zemini normal diye işaretlemek kolay olduğu için puan şişiyor. Pixel AP ise yalnızca kusurlu piksellerin ne kadar iyi yakalandığına bakıyor ve gerçek farkı gösteriyor: PatchCore 0,72, Autoencoder 0,55, PaDiM 0,30. AUPRO ise her kusur bölgesini eşit ağırlıkla sayıyor; böylece küçük kusurlar büyüklerin gölgesinde kalmıyor. Bu ölçütte Autoencoder ile PatchCore başa baş. Buradan çıkardığımız ders: tek bir ölçüte bakmak yanıltıcı olabilir, bu yüzden raporda hepsini birlikte veriyoruz."
+  },
+  "sonuc-capsules": {
+    "baslik": "PaDiM kapsüllerde neden yazı turaya yaklaştı?",
+    "not": "Sayıların arkasındaki nedeni görmek için haritalara bakalım. Her satır bir test görüntüsü: solda fotoğraf, sonra gerçek kusur maskesi, sonra üç yöntemin ısı haritası. Yeşil çizgi gerçek kusuru, beyaz çizgi modelin kusur dediği bölgeyi gösteriyor. Orta satıra bakın: Autoencoder ve PatchCore kusurlu kapsülü kırmızıyla işaretliyor. PaDiM ise kusuru kaçırıyor ve üst kenardaki tamamen normal kapsülleri kusurlu sanıyor. Bunun nedeni PaDiM'in varsayımı: her nokta için normalde orada ne olduğunu öğreniyor. Ama kapsüller her fotoğrafta farklı yerde duruyor; aynı noktada bazen kapsül, bazen zemin var. Böylece normalin tanımı o kadar genişliyor ki gerçek kusur da normal görünüyor. Yöntem seçerken verinin yapısına bakmak gerektiğinin güzel bir örneği."
+  },
+  "sonuc-pcb1": {
+    "baslik": "Bulmak başka, sınırını çizmek başka",
+    "not": "Sensör kartında tablo tersine dönüyor. PatchCore kusurlu kartı ayırt etmede en iyisi, 0,97. Ama haritası 32'ye 32'lik kaba bir ızgaradan büyütüldüğü için işaretlediği bölge kusurdan çok daha geniş; orta satırda sensörün yerine konmuş beyaz parça için kartın neredeyse yarısını işaretliyor. PaDiM ise burada güçlü, çünkü kart her fotoğrafta aynı konumda duruyor ve PaDiM'in varsayımı tutuyor. Kusurun sınırını en iyi PaDiM çiziyor: Dice skoru 0,26, Autoencoder 0,18, PatchCore 0,11. Buradan çıkan ders şu: bir ürünün kusurlu olduğunu bilmek ile kusurun tam nerede olduğunu çizmek iki ayrı iş ve farklı yöntemler farklı işte iyi."
+  },
+  "sonuc-dice": {
+    "baslik": "Dice neden düşük? Kusurlar çok küçük",
+    "not": "Dice skorlarımız ilk bakışta düşük görünebilir, ortalama 0,15 ile 0,19 arası. Cips örneği nedenini gösteriyor. Üst iki satırda üç yöntem de lekeyi doğru yerde buluyor, ama işaretledikleri beyaz bölge gerçek kusurun birkaç katı büyüklüğünde. Veri setindeki kusurlar çok küçük: yarısı görüntünün binde ikisinden küçük, büyük çoğunluğu yüzde birin altında. Bu kadar küçük bir hedefte birkaç piksellik taşma bile Dice skorunu yarıya indiriyor. Yani düşük Dice, kusuru bulamıyor demek değil, kusuru olduğundan büyük çiziyor demek. Bunu AUPRO'nun aynı haritalarda 0,78 ile 0,90 arasında olmasından da anlıyoruz. Alt satırdaki büyük kusurda ise üç yöntem de şekli oldukça iyi yakalıyor."
+  },
+  "ae-yolculuk": {
+    "baslik": "En büyük sıçrama: pikseller yerine özellikleri yeniden üretmek",
+    "not": "Autoencoder tarafında beş sürüm denedik ve her seferinde tek bir şeyi değiştirdik ki etkisini görebilelim. İlk basit model 0,61'de kaldı. Aynı modelin haritasını sadece yumuşatmak 0,67'ye çıkardı. Daha iyi bir mimari ve görüntünün yapısını ölçen SSIM kaybı 0,80'e taşıdı. Algısal fark denediğimiz bir sürüm ise geriledi; bunu da raporda saklamadık. Girdiye gürültü ekleyerek eğitmek küçük bir kazanç getirdi. Asıl sıçrama V4'te geldi: pikselleri değil, hazır bir ağın gördüğü özellikleri yeniden üretmek. Sebebi şu: sensör kartı gibi parlak, ince detaylı yüzeyleri piksel modelleri normalde bile iyi çizemiyor, bu yüzden her yerde hata çıkıyor. V4 bu kategoride 0,68'den 0,91'e çıktı. Ana sürümü test sonuçlarına bakmadan, önceden V4 olarak sabitlediğimizi de hatırlatalım."
+  },
+  "ablasyon": {
+    "baslik": "Tek bir parçayı değiştir, gerisini sabit tut",
+    "not": "Autoencoder'ın tasarım kararlarının gerçekten işe yarayıp yaramadığını görmek için ablasyon deneyleri yaptık. Ablasyon şu demek: modelin tek bir parçasını değiştiriyoruz, geri kalan her şeyi sabit tutuyoruz; böylece farkın neden kaynaklandığını biliyoruz. Toplam yirmi dört model eğittik. Üstteki grafik, görüntüyü küçültme ve yeniden büyütme katmanlarını karşılaştırıyor. ConvTranspose denen katman açık ara en kötüsü; sensör kartında 0,42'ye, yani yazı turanın altına düştü. Bu katman görüntüde dama tahtası benzeri bir desen bırakabiliyor; model normal kartı bile temiz çizemeyince kusurlu ile normal ayrılamıyor. V3'te bunun yerine bilinear büyütme seçmemizin gerekçesi bu. Alttaki grafik kayıp fonksiyonlarını karşılaştırıyor. Yalnız L1 en zayıfı; görüntünün yapısına bakan SSIM eklendiğinde özellikle sensör kartında 0,71'den 0,84'e çıkılıyor. Diğer seçenekler arasındaki farklar yüzde bir iki düzeyinde; her modeli bir kez eğittiğimiz için bunları şans eseri sayıyoruz. Güçlü bulgular iki tane: ConvTranspose'dan kaçının ve kayba SSIM ekleyin."
+  },
+  "karsilastirma": {
+    "baslik": "Her yöntemin güçlü ve zayıf olduğu yer",
+    "not": "Bu tablo tüm sonuçları yan yana koyuyor. Kalın yazılar her satırın en iyisi. Görüldüğü gibi tek bir kazanan yok. PatchCore kusurlu ürünü bulmada ve kusurlu pikselleri yakalamada önde. Autoencoder V4 dağınık nesnelerde, sınır çizmede ve model boyutunda önde; kaydedilen modeli yalnızca birkaç megabayt, çünkü diğer ikisi istatistikleri veya yama hafızasını saklamak zorunda. PaDiM ise başarıda geride ama hazırlanması on beş saniyeden kısa sürüyor ve hiç eğitim gerektirmiyor. Bu tablo pratikte şunu söylüyor: hangi yöntemin seçileceği, ürünün yapısına ve elinizdeki donanıma bağlı."
+  },
+  "sonuc-ozet": {
+    "baslik": "Tek bir kazanan yok; doğru yöntem ürüne bağlı",
+    "not": "Toparlarsak: tek bir kazanan yok. PatchCore genel olarak en güçlü tespit yöntemi ve konumdan bağımsız, ama büyük bir hafıza tutuyor ve haritaları kaba. Autoencoder V4 dağınık nesnelerde en iyisi, kusur sınırını en iyi o çiziyor ve modeli çok küçük; karşılığında eğitim gerektiriyor. PaDiM, ürün hep aynı yerde duruyorsa saniyeler içinde hazır olan iyi bir seçenek, ama nesneler dağınıksa çöküyor. Bu projeden çıkardığımız en önemli ders ise teknik değil, yöntemsel: bir sayıya güvenmeden önce onu nasıl ölçtüğümüzü sorgulamak. Bulduğumuz hataların çoğu hiçbir hata mesajı vermiyordu; ya sonuçları sessizce şişiriyor ya da sessizce sıfırlıyordu."
+  },
+  "sinirlar": {
+    "baslik": "Sınırlılıklar ve sonraki adımlar",
+    "not": "Sonuçlarımızı dürüstçe değerlendirmek için sınırlılıkları da söylemeliyiz. Her modeli yalnızca bir kez eğittik; bu yüzden 0,89 ile 0,90 gibi küçük farklar şans eseri olabilir, PatchCore ile Autoencoder'ın tespitte başa baş olduğunu söylemek daha doğru. VisA'nın on iki kategorisinden yalnızca üçünü ve 256 piksel çözünürlüğü kullandık. Kusur sınırı için yüzde doksan dokuzluk sabit bir eşik seçtik; farklı bir oran Dice skorlarını değiştirir. PatchCore'u da orijinal makaleye göre bazı noktalarda sadeleştirdik. Sonraki adımlar olarak farklı tohumlarla tekrar etmek, tüm kategorilere genişletmek, PatchCore'un haritasını keskinleştirmek ve gerçek bir üretim hattında denemek var."
+  },
+  "kapanis": {
+    "baslik": "Sorularınız?",
+    "not": "Dinlediğiniz için teşekkürler. Özetle: bir bilgisayara yalnızca normal ürün göstererek kusurları buldurduk, üç farklı yaklaşımı aynı koşullarda ve test verisine bakmadan karşılaştırdık. Kod, rapor ve bütün sonuçlar GitHub deposunda; otomatik testleri ve karşılaştırma betiğini tek komutla çalıştırabilirsiniz. Sorularınızı alabiliriz."
+  }
+}

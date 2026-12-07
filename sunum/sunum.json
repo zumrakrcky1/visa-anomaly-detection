@@ -1,0 +1,39 @@
+{
+  "baslik": "VisA Anomali Tespiti — Proje Sunumu",
+  "sira": [
+    "cover",
+    "problem",
+    "neden-zor",
+    "neden-bu-proje",
+    "onceki-calisma",
+    "bizim-katki",
+    "makale-kiyas",
+    "fikir",
+    "yontem-ae",
+    "yontem-padim",
+    "yontem-patchcore",
+    "olcum",
+    "hatalar-giris",
+    "hata-maske",
+    "hata-sizinti",
+    "hata-bolme",
+    "hata-gpu",
+    "hata-diger",
+    "sonuc-tespit",
+    "sonuc-konum",
+    "sonuc-capsules",
+    "sonuc-pcb1",
+    "sonuc-dice",
+    "ae-yolculuk",
+    "ablasyon",
+    "karsilastirma",
+    "sonuc-ozet",
+    "sinirlar",
+    "kapanis"
+  ],
+  "fontlar": [
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap",
+    "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+  ]
+}

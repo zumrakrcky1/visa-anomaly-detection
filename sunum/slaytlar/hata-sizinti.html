@@ -1,0 +1,29 @@
+<section id="hata-sizinti">
+<div class="head">
+<p class="eyebrow">HATA 2–4 · TEST VERİSİNE BAKILDI MI?</p>
+<h2>Sınavdan önce cevap anahtarına bakmak: test sızıntısı</h2>
+</div>
+<div class="split" style="gap:56px;">
+<div class="col" style="flex:none;width:640px;gap:20px;">
+<p style="font-size:28px;">Test seti, modelin <b>hiç görmediği</b> bir sınav olmalı. Üç yerde cevap anahtarına bakılıyordu:</p>
+<p style="font-size:27px;"><b style="color:#14213D;">2.</b> Dice eşiği, test maskelerine bakılarak seçiliyordu.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">3.</b> “En iyi” Autoencoder sürümü test skoruna göre seçiliyordu.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">4.</b> V4'ün harita ayarları test sonuçlarına göre yapılmıştı.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">Çözüm:</b> Eşik yalnızca <b>normal</b> validation görüntülerinden; ana sürüm önceden sabit; teste göre ayarlı sürüm “oracle” adıyla ayrı.</p>
+<p style="font-size:27px;color:#B4501A;font-weight:600;">Etkisi: teste göre ayar, ortalama Image AUROC'u yalnızca +0,005 artırıyordu.</p>
+</div>
+<div class="code" style="width:968px;">
+<p class="ctitle">common/metrics.py · methods/autoencoder/test.py</p>
+<p class="ln cm"># ÖNCE: test maskeleri ve test skoru kullanılıyor</p>
+<p class="ln bad">threshold = find_optimal_threshold(gt_masks, maps)</p>
+<p class="ln bad">best = df.groupby("method")["image_auroc"]</p>
+<p class="ln bad">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;.mean().idxmax()</p>
+<p class="ln">&#160;</p>
+<p class="ln cm"># SONRA: yalnızca normal validation görüntüleri</p>
+<p class="ln good">threshold = np.quantile(val_maps, 0.99)</p>
+<p class="ln good">AE_MAIN_VARIANT = "V4_FeatureAE"  <span class="cm"># önceden sabit</span></p>
+<p class="ln good">"V4_FeatureAE_tuned_oracle"  <span class="cm"># yalnızca bilgi için</span></p>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

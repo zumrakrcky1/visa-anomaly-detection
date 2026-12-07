@@ -1,0 +1,17 @@
+<section id="hata-diger">
+<div class="head">
+<p class="eyebrow">HATA 8–11 · KÜÇÜK AMA ÖNEMLİ</p>
+<h2>Gözden kaçabilecek dört hata daha</h2>
+</div>
+<table class="tbl">
+<tr><th style="width:24%;">Hata</th><th style="width:44%;">Ne oluyordu?</th><th style="width:32%;">Çözüm</th></tr>
+<tr><td>Maske eşleştirme</td><td>Adı tutmayan bir maskede “01” görüntüsüne “010” maskesi verilebilirdi</td><td>Yalnızca birebir dosya adı</td></tr>
+<tr><td>Tekrarlanamayan sonuç</td><td>Aynı kod her çalıştırmada biraz farklı sonuç verebiliyordu (cudnn.benchmark)</td><td>Deterministik mod</td></tr>
+<tr><td>AUPRO 1'i aştı</td><td>Kusursuz haritada 1,0000000000000002; otomatik testlerimiz yakaladı</td><td>Sonuç [0, 1] aralığına sıkıştırıldı</td></tr>
+<tr><td>Yanlış yorum</td><td>“Oracle Dice bir üst sınırdır” demiştik; bir sürümde gerçek Dice oracle'ı geçti</td><td>Açıklama düzeltildi</td></tr>
+</table>
+<div style="border-left:8px solid #B4501A;padding:8px 0 8px 32px;">
+<p style="font-size:28px;color:#14213D;"><b>Eksikler de tamamlandı:</b> PatchCore (başta yalnızca şablondu), AUPRO metriği, üç yöntemi birleştiren karşılaştırma betiği ve 17 otomatik test.</p>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

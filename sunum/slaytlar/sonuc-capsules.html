@@ -1,0 +1,16 @@
+<section id="sonuc-capsules">
+<div class="head">
+<p class="eyebrow">HARİTALARA BAKALIM · KAPSÜLLER</p>
+<h2>PaDiM kapsüllerde neden yazı turaya yaklaştı?</h2>
+</div>
+<div class="split" style="gap:48px;align-items:flex-start;">
+<div class="col" style="flex:none;width:560px;gap:22px;">
+<p style="font-size:27px;">Yeşil çizgi gerçek kusur, beyaz çizgi modelin “kusur” dediği bölge.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">Orta satır:</b> Autoencoder ve PatchCore kusuru buluyor. PaDiM ise kusuru kaçırıp üst kenardaki normal kapsülleri işaretliyor.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">Neden:</b> PaDiM her nokta için “burada normalde ne olur” bilgisini saklar. Kapsüller her fotoğrafta farklı yerde; bir noktada bazen kapsül, bazen zemin var. “Normal” o kadar geniş tanımlanıyor ki kusur da normal görünüyor.</p>
+<p class="note">Kapsüllerde Image AUROC: Autoencoder 0,80 · PatchCore 0,74 · PaDiM 0,61</p>
+</div>
+<img class="fig" src="../docs/figures/qualitative_capsules.png" alt="Kapsül test görüntüleri, gerçek maskeler ve üç yöntemin ısı haritaları" style="width:1056px;height:634px;">
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Görüntüler: VisA (Amazon), CC BY 4.0</p><p class="pnum"></p></div>
+</section>
