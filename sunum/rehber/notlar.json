@@ -124,7 +124,7 @@
     "not": "Sonuçlarımızı dürüstçe değerlendirmek için sınırlılıkları da söylemeliyiz. Her modeli yalnızca bir kez eğittik; bu yüzden 0,89 ile 0,90 gibi küçük farklar şans eseri olabilir, PatchCore ile Autoencoder'ın tespitte başa baş olduğunu söylemek daha doğru. VisA'nın on iki kategorisinden yalnızca üçünü ve 256 piksel çözünürlüğü kullandık. Kusur sınırı için yüzde doksan dokuzluk sabit bir eşik seçtik; farklı bir oran Dice skorlarını değiştirir. PatchCore'u da orijinal makaleye göre bazı noktalarda sadeleştirdik. Sonraki adımlar olarak farklı tohumlarla tekrar etmek, tüm kategorilere genişletmek, PatchCore'un haritasını keskinleştirmek ve gerçek bir üretim hattında denemek var."
   },
   "kapanis": {
-    "baslik": "Sorularınız?",
-    "not": "Dinlediğiniz için teşekkürler. Özetle: bir bilgisayara yalnızca normal ürün göstererek kusurları buldurduk, üç farklı yaklaşımı aynı koşullarda ve test verisine bakmadan karşılaştırdık. Kod, rapor ve bütün sonuçlar GitHub deposunda; otomatik testleri ve karşılaştırma betiğini tek komutla çalıştırabilirsiniz. Sorularınızı alabiliriz."
+    "baslik": "Dinlediğiniz için teşekkür ederiz",
+    "not": "Dinlediğiniz için teşekkür ederiz. Kod, rapor ve bütün sonuçlar GitHub deposunda; otomatik testleri ve karşılaştırma betiğini tek komutla çalıştırabilirsiniz. Sorularınızı bekliyoruz."
   }
 }
