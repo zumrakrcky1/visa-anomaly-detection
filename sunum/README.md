@@ -1,6 +1,6 @@
 # Sunum
 
-Projenin Türkçe sunumu (29 slayt) ve sunum rehberi. Slaytlar düz HTML + CSS olarak yazıldı. Bir metin düzenleyiciyle değiştirilip tek komutla yeniden üretilebilir.
+Projenin Türkçe sunumu (32 slayt) ve sunum rehberi. Slaytlar düz HTML + CSS olarak yazıldı. Bir metin düzenleyiciyle değiştirilip tek komutla yeniden üretilebilir.
 
 ## Hazır dosyalar
 
@@ -18,6 +18,13 @@ Depo kökünden:
 ```bash
 python sunum/olustur.py --pdf          # cikti/VisA_Anomali_Sunumu.html ve .pdf
 python sunum/rehber/rehber_olustur.py  # cikti/VisA_Sunum_Rehberi.pdf
+```
+
+Çizgi grafikli iki slayt (`ae-kayip`, `sonuc-roc`) veriden üretilir; veri değişirse önce bunları yenileyin:
+
+```
+python -m make_roc_curves     # results/comparison/official/roc_curves.json (kayıtlı modellerle, eğitimsiz)
+python sunum/grafikler.py     # slaytlar/ae-kayip.html ve sonuc-roc.html
 ```
 
 PDF ve rehber için Microsoft Edge veya Google Chrome gerekir (betik kendisi bulur). Yalnızca `python sunum/olustur.py` HTML'i üretir; o HTML tarayıcıda Ctrl+P ile de PDF'e yazdırılabilir.

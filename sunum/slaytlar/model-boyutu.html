@@ -1,0 +1,16 @@
+<section id="model-boyutu">
+<div class="head">
+<p class="eyebrow">KIYASLAMA · PARAMETRE SAYILARI</p>
+<h2>En küçük model Autoencoder, en büyüğü PatchCore</h2>
+</div>
+<table class="tbl" style="font-size:26px;">
+<tr><th style="width:34%;"></th><th style="width:22%;color:#3274A1;">Autoencoder V4</th><th style="width:22%;color:#A8561A;">PaDiM</th><th style="width:22%;color:#2F7A31;">PatchCore</th></tr>
+<tr><td>Hazır ağ (ImageNet, dondurulmuş)</td><td>ResNet18 · 2,8 M</td><td>ResNet18 · 2,8 M</td><td>WideResNet50 · 24,9 M</td></tr>
+<tr><td>Kategori başına öğrenilen / saklanan</td><td><b>0,90 M</b> ağırlık</td><td>41,4 M sayı</td><td>40,1–80,5 M sayı</td></tr>
+<tr><td>Bu sayılar ne?</td><td>Gradyanla eğitilen ağ</td><td>Her konum için ortalama ve kovaryans</td><td>Normal yama belleği (coreset)</td></tr>
+<tr><td>Toplam, kategori başına</td><td><b>3,7 M</b></td><td>44,2 M</td><td>64,9–105,4 M</td></tr>
+<tr><td>Toplam, üç kategori (hazır ağ bir kez)</td><td><b>5,5 M</b></td><td>126,9 M</td><td>193,8 M</td></tr>
+</table>
+<p class="note">M = milyon. Hazır ağlardan yalnızca kullanılan ilk üç blok sayıldı (tam ResNet18 11,7 M, tam WideResNet50 68,9 M). PaDiM ve PatchCore'un sayıları gradyanla öğrenilmiyor; normal görüntülerden hesaplanıp saklanıyor.</p>
+<div class="foot"><p>VisA Anomali Tespiti · Sayımlar checkpoint dosyalarından</p><p class="pnum"></p></div>
+</section>
