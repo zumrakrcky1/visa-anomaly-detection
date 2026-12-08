@@ -25,7 +25,9 @@ sys.path.insert(0, str(REHBER))
 import olustur  # noqa: E402  (sunum/olustur.py)
 from sorular import GLOSSARY, QA  # noqa: E402
 
-BOLUMLER = {1: "Giriş", 8: "Yöntemler", 12: "Ölçüm", 13: "Karşılaştığımız hatalar", 19: "Sonuçlar", 27: "Kapanış"}
+# Bölümler slayt kimliğiyle tanımlı; numaralar sunum.json sırasından hesaplanır.
+BOLUM_BASLARI = {"cover": "Giriş", "fikir": "Yöntemler", "olcum": "Ölçüm",
+                 "hatalar-giris": "Karşılaştığımız hatalar", "sonuc-tespit": "Sonuçlar", "sonuc-ozet": "Kapanış"}
 
 CSS = """
 @page { size: A4; margin: 14mm 15mm; }
@@ -79,6 +81,7 @@ def main() -> None:
     ayar = json.loads((SUNUM / "sunum.json").read_text(encoding="utf-8"))
     sira = ayar["sira"]
     notlar = json.loads((REHBER / "notlar.json").read_text(encoding="utf-8"))
+    BOLUMLER = {sira.index(sid) + 1: ad for sid, ad in BOLUM_BASLARI.items()}
 
     olustur.CIKTI.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
