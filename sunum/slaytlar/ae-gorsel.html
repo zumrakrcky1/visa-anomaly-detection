@@ -1,0 +1,16 @@
+<section id="ae-gorsel" style="gap:32px;">
+<div class="head">
+<p class="eyebrow">AUTOENCODER · GÖRSEL KARŞILAŞTIRMA</p>
+<h2>Aynı test görüntülerinde V1 → V3 → V4 → füzyon</h2>
+</div>
+<div class="split" style="gap:44px;align-items:center;">
+<div class="col" style="flex:none;width:560px;gap:20px;">
+<p style="font-size:24px;"><b style="color:#14213D;">V1 (ConvAE):</b> yüksek frekanslı piksel gürültüsü ve checkerboard deseni yüzünden gerçek kusur arka plandan ayrışmıyor.</p>
+<p style="font-size:24px;"><b style="color:#14213D;">V3 (ResAE):</b> yapı iyileşiyor; ama pcb1 gibi parlak yüzeylerde normal bölgeler de yanıyor.</p>
+<p style="font-size:24px;"><b style="color:#14213D;">V4 (FeatureAE · ana model):</b> özellik uzayı sayesinde üç kategoride de gerçek kusur bölgesi net biçimde öne çıkıyor.</p>
+<p style="font-size:24px;"><b style="color:#B4501A;">V4+V3 füzyonu (ek deney):</b> ana model değil; normal bölgelerdeki taban ısısını bastırmak için denenen bir birleştirme.</p>
+</div>
+<img class="fig" src="gorseller/ae_surum_karsilastirma.jpg" alt="Üç kategoride orijinal görüntü, gerçek maske ve V1, V3, V4, V4+V3 füzyon anomali haritaları" style="width:1060px;height:536px;padding:8px;">
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Görüntüler: VisA (Amazon), CC BY 4.0</p><p class="pnum"></p></div>
+</section>

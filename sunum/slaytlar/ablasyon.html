@@ -1,32 +1,35 @@
-<section id="ablasyon">
+<section id="ablasyon" style="gap:32px;">
 <div class="head">
-<p class="eyebrow">AUTOENCODER · ABLASYON DENEYLERİ (24 MODEL)</p>
-<h2>Tek bir parçayı değiştir, gerisini sabit tut</h2>
+<p class="eyebrow">AUTOENCODER · KONTROLLÜ ABLASYON (24 MODEL)</p>
+<h2>Deney A (örnekleme) ve Deney B (kayıp fonksiyonu)</h2>
 </div>
-<div class="split" style="gap:72px;align-items:flex-start;">
-<div class="col" style="flex:none;width:930px;gap:26px;">
+<div class="split" style="gap:32px;align-items:stretch;">
+<div class="panel" style="flex:1;padding:28px 32px;gap:14px;">
+<p class="eyebrow" style="font-size:21px;">DENEY A · ÖRNEKLEME / MİMARİ</p>
+<p style="font-size:23px;"><b>Amaç:</b> boyut küçültme ve büyütme katmanlarının etkisini ölçmek.</p>
+<p style="font-size:20px;color:#5B6473;"><b>Sabit:</b> Combined kayıp · 40 epoch · AdamW · tohum 42 &#160;|&#160; <b>Değişen:</b> örnekleme katmanı</p>
 <div class="hgroup" style="gap:10px;">
-<p style="font-size:26px;font-weight:600;color:#14213D;">Küçültme + büyütme katmanları · ortalama Image AUROC</p>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">MaxPool + Bilinear</p><div class="hbar" style="width:474px;height:30px;background:#3274A1;"></div><p class="hval">0,85</p></div>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">AvgPool + Bilinear</p><div class="hbar" style="width:466px;height:30px;background:#9FB7CC;"></div><p class="hval">0,83</p></div>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">Stride + Bilinear</p><div class="hbar" style="width:464px;height:30px;background:#9FB7CC;"></div><p class="hval">0,83</p></div>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">Stride + ConvTranspose</p><div class="hbar" style="width:385px;height:30px;background:#B4501A;"></div><p class="hval">0,69</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:290px;font-size:23px;font-weight:700;">MaxPool + Bilinear</p><div class="hbar" style="width:356px;height:30px;background:#3274A1;"></div><p class="hval">0,847</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:290px;font-size:23px;">AvgPool + Bilinear</p><div class="hbar" style="width:350px;height:30px;background:#9FB7CC;"></div><p class="hval">0,833</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:290px;font-size:23px;">Stride + Bilinear</p><div class="hbar" style="width:349px;height:30px;background:#9FB7CC;"></div><p class="hval">0,830</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:290px;font-size:23px;">Stride + ConvTranspose</p><div class="hbar" style="width:289px;height:30px;background:#B4501A;"></div><p class="hval">0,688</p></div>
 </div>
+<p style="font-size:22px;"><b style="color:#14213D;">Bulgu:</b> <b>ConvTranspose</b> en kötüsü; pcb1'de <b>0,415</b> ile yazı turanın altına düştü (checkerboard deseni). İlk üç seçenek başa baş.</p>
+</div>
+<div class="panel cizgi" style="flex:1;padding:28px 32px;gap:14px;">
+<p class="eyebrow" style="font-size:21px;">DENEY B · KAYIP FONKSİYONU</p>
+<p style="font-size:23px;"><b>Amaç:</b> farklı kayıp fonksiyonlarının etkisini ölçmek.</p>
+<p style="font-size:20px;color:#5B6473;"><b>Sabit:</b> MaxPool + Bilinear · 40 epoch · AdamW · tohum 42 &#160;|&#160; <b>Değişen:</b> kayıp fonksiyonu</p>
 <div class="hgroup" style="gap:10px;">
-<p style="font-size:26px;font-weight:600;color:#14213D;">Kayıp fonksiyonu · ortalama Image AUROC</p>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">L1 + SSIM</p><div class="hbar" style="width:486px;height:30px;background:#3274A1;"></div><p class="hval">0,87</p></div>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">MSE</p><div class="hbar" style="width:482px;height:30px;background:#9FB7CC;"></div><p class="hval">0,86</p></div>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">Combined</p><div class="hbar" style="width:474px;height:30px;background:#9FB7CC;"></div><p class="hval">0,85</p></div>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">L1 + MSE</p><div class="hbar" style="width:470px;height:30px;background:#9FB7CC;"></div><p class="hval">0,84</p></div>
-<div class="hrow" style="gap:14px;"><p class="hname" style="width:300px;font-size:24px;">Yalnız L1</p><div class="hbar" style="width:454px;height:30px;background:#B4501A;"></div><p class="hval">0,81</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:200px;font-size:23px;font-weight:700;">L1 + SSIM</p><div class="hbar" style="width:365px;height:30px;background:#3274A1;"></div><p class="hval">0,869</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:200px;font-size:23px;">MSE</p><div class="hbar" style="width:362px;height:30px;background:#9FB7CC;"></div><p class="hval">0,861</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:200px;font-size:23px;">Combined</p><div class="hbar" style="width:356px;height:30px;background:#3A923A;"></div><p class="hval">0,847</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:200px;font-size:23px;">L1 + MSE</p><div class="hbar" style="width:353px;height:30px;background:#9FB7CC;"></div><p class="hval">0,840</p></div>
+<div class="hrow" style="gap:14px;"><p class="hname" style="width:200px;font-size:23px;">Yalnız L1</p><div class="hbar" style="width:341px;height:30px;background:#B4501A;"></div><p class="hval">0,811</p></div>
+</div>
+<p style="font-size:22px;"><b style="color:#14213D;">Bulgu:</b> SSIM yalnız L1'e eklenince pcb1 <b>0,709 → 0,844</b>. Combined, Pixel AP (0,192) ve AUPRO'da (0,862) küçük farkla önde. Yalnız MSE de 0,861 ile iyi.</p>
 </div>
 </div>
-<div class="col" style="gap:22px;">
-<p style="font-size:27px;"><b style="color:#14213D;">ConvTranspose tuzağı:</b> sensör kartında 0,42'ye, yazı turanın altına düştü. Bu katman görüntüde dama tahtası deseni bırakabiliyor; model normal kartı bile temiz çizemiyor.</p>
-<p style="font-size:27px;"><b style="color:#14213D;">SSIM yardımcı oluyor:</b> “yapı benziyor mu?” diye bakan SSIM, yalnız L1'e eklenince sensör kartında 0,71 → 0,84.</p>
-<p style="font-size:27px;"><b style="color:#14213D;">Gerisi başa baş:</b> 0,01–0,02'lik farklar tek denemede şans eseri olabilir.</p>
-<p class="note">Sabit koşullar: 40 epoch, aynı veri bölmesi, aynı eşik kuralı, tek tohum.</p>
-</div>
-</div>
-<div class="foot"><p>VisA Anomali Tespiti · Çubuk uzunluğu 0–1 ölçeğinde</p><p class="pnum"></p></div>
+<p class="note">İki deneyde toplam 24 model (Combined + MaxPool/Bilinear modeli iki deneyde ortak). Her model bir kez eğitildi; 0,01–0,02'lik farklar şans eseri olabilir.</p>
+<div class="foot"><p>VisA Anomali Tespiti · Ortalama Image AUROC, resmî bölme · çubuklar 0–1 ölçeğinde</p><p class="pnum"></p></div>
 </section>

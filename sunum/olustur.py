@@ -78,6 +78,7 @@ section {{ width: 1920px; height: 1080px; position: relative; overflow: hidden; 
   #stage {{ position: static; }}
   #stage section {{ position: relative; left: 0; top: 0; transform: none !important; display: flex !important; page-break-after: always; }}
   #hint {{ display: none; }}
+  .in {{ animation: none !important; }}
 }}
 </style></head><body>
 <div id="stage">

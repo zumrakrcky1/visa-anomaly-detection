@@ -1,14 +1,14 @@
 <section id="hata-sizinti">
 <div class="head">
-<p class="eyebrow">HATA 2–4 · TEST VERİSİNE BAKILDI MI?</p>
+<div style="display:flex;gap:24px;align-items:center;"><p class="eyebrow">AUTOENCODER · SORUN · TEST VERİSİNE BAKILDI MI?</p></div>
 <h2>Sınavdan önce cevap anahtarına bakmak: test sızıntısı</h2>
 </div>
 <div class="split" style="gap:56px;">
 <div class="col" style="flex:none;width:640px;gap:20px;">
 <p style="font-size:28px;">Test seti, modelin <b>hiç görmediği</b> bir sınav olmalı. Üç yerde cevap anahtarına bakılıyordu:</p>
-<p style="font-size:27px;"><b style="color:#14213D;">1.</b> Dice eşiği, test maskelerine bakılarak seçiliyordu.</p>
-<p style="font-size:27px;"><b style="color:#14213D;">2.</b> “En iyi” Autoencoder sürümü test skoruna göre seçiliyordu.</p>
-<p style="font-size:27px;"><b style="color:#14213D;">3.</b> V4'ün harita ayarları test sonuçlarına göre yapılmıştı.</p>
+<p style="font-size:27px;"><b style="color:#14213D;">1.</b> Dice eşiği, test maskelerine bakılarak seçiliyordu. <span class="kapsam ortak" style="display:inline-block;font-size:18px;padding:2px 12px;margin-left:8px;">Ortak · AE ve PaDiM</span></p>
+<p style="font-size:27px;"><b style="color:#14213D;">2.</b> “En iyi” Autoencoder sürümü test skoruna göre seçiliyordu. <span class="kapsam yalniz" style="display:inline-block;font-size:18px;padding:2px 12px;margin-left:8px;">Yalnız AE</span></p>
+<p style="font-size:27px;"><b style="color:#14213D;">3.</b> V4'ün harita ayarları test sonuçlarına göre yapılmıştı. <span class="kapsam yalniz" style="display:inline-block;font-size:18px;padding:2px 12px;margin-left:8px;">Yalnız AE</span></p>
 <p style="font-size:27px;"><b style="color:#14213D;">Çözüm:</b> Eşik yalnızca <b>normal</b> validation görüntülerinden; ana sürüm önceden sabit; teste göre ayarlı sürüm “oracle” adıyla ayrı.</p>
 <p style="font-size:27px;color:#B4501A;font-weight:600;">Etkisi: teste göre ayar, ortalama Image AUROC'u yalnızca +0,005 artırıyordu.</p>
 </div>

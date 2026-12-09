@@ -1,31 +1,41 @@
-<section id="yontem-patchcore">
+<section id="yontem-patchcore" style="gap:30px;">
 <div class="head">
 <p class="eyebrow">YÖNTEM 3 · PATCHCORE</p>
-<h2>PatchCore: normal parçaların hafızası</h2>
+<h2>PatchCore: normal parçaları hafızada tut, benzerini ara</h2>
 </div>
-<div class="split" style="gap:56px;">
-<div class="col" style="flex:none;width:600px;gap:24px;">
-<p class="tag pc">Ağ eğitilmez, hafıza tutulur</p>
-<p style="font-size:28px;">Normal görüntüleri küçük <b>yamalara</b> böler, her yamanın özelliğini (WideResNet50) bir <b>hafızada</b> saklar.</p>
-<p style="font-size:28px;">Hafıza çok büyük: pcb1'de 786.432 yama. En iyi temsil eden <b>%10'u</b> seçilir (coreset).</p>
-<p style="font-size:28px;">Testte: her yamanın hafızadaki <b>en yakın komşusuna uzaklığı</b> = anomali.</p>
-<p class="note">Konumdan bağımsızdır: yama görüntünün neresinde olursa olsun hafızayla karşılaştırılabilir.</p>
+<div class="flow">
+<div class="step"><p class="st">1. Giriş</p><p class="en">Input Image</p><p>Normal ürün görüntüsü</p></div>
+<p class="ok">→</p>
+<div class="step mavi"><p class="st">2. Hazır ağ</p><p class="en">Pretrained CNN</p><p>Donuk WideResNet50, layer2–3</p></div>
+<p class="ok">→</p>
+<div class="step mavi"><p class="st">3. Yamalar</p><p class="en">Patch Features</p><p>3×3 komşuluk, 32×32 ızgara, 1024 boyut</p></div>
+<p class="ok">→</p>
+<div class="step koyu"><p class="st">4. Hafıza</p><p class="en">Memory Bank</p><p>Tüm normal yamalar (pcb1: 786.432)</p></div>
+<p class="ok">→</p>
+<div class="step koyu"><p class="st">5. Seyreltme</p><p class="en">Coreset</p><p>En iyi temsil eden %10</p></div>
+<p class="ok">→</p>
+<div class="step cerceve"><p class="st">6. En yakın komşu</p><p class="en">Nearest Neighbor</p><p>Hafızadaki en benzer yamaya uzaklık</p></div>
+<p class="ok">→</p>
+<div class="step vurgu"><p class="st">7. Anomali haritası</p><p class="en">Anomaly Map</p><p>32×32 → 256×256, σ = 4</p></div>
 </div>
-<div class="code" style="width:1008px;">
-<p class="ctitle">methods/patchcore · sadeleştirilmiş</p>
-<p class="ln cm"># Coreset: seçime en uzak yamayı ekle, k kez</p>
-<p class="ln">for i in range(k):</p>
-<p class="ln">&#160;&#160;&#160;&#160;selected[i] = current</p>
-<p class="ln">&#160;&#160;&#160;&#160;c = projected[current]</p>
-<p class="ln">&#160;&#160;&#160;&#160;dist = sq_norms - 2.0 * (projected @ c) + sq_norms[current]</p>
-<p class="ln">&#160;&#160;&#160;&#160;torch.minimum(min_dist, dist, out=min_dist)</p>
-<p class="ln">&#160;&#160;&#160;&#160;current = <span class="hl">torch.argmax(min_dist)</span></p>
-<p class="ln">&#160;</p>
-<p class="ln cm"># Test: her yamanın en yakın komşusu</p>
-<p class="ln">dist_sq = (q ** 2).sum(dim=1, keepdim=True)</p>
-<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;- 2.0 * (q @ memory_bank.T) + bank_sq</p>
-<p class="ln">score = <span class="hl">dist_sq.min(dim=1).values.sqrt()</span></p>
+<div class="split" style="gap:40px;align-items:stretch;">
+<div class="panel" style="flex:none;width:720px;padding:26px 32px;">
+<h3>Normal ve kusurlu ürün mantığı</h3>
+<div class="ornek">
+<div><img src="gorseller/cat_capsules.jpg" alt="Normal kapsüller"><p><b style="color:#2F7A31;">Normal:</b> her yamanın hafızada bir benzeri var → <b>küçük uzaklık</b></p></div>
+<div><img src="gorseller/anom_capsules_0.jpg" alt="Kusurlu kapsül, kusur kırmızı çemberle işaretli"><p><b style="color:#B4501A;">Kusurlu:</b> kusurlu yamanın benzeri yok → <b>büyük uzaklık</b></p></div>
 </div>
 </div>
-<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+<div class="panel cizgi" style="flex:1;padding:26px 32px;gap:12px;border-left-color:#3A923A;">
+<h3>PaDiM ve PatchCore</h3>
+<table class="tbl sik" style="font-size:22px;">
+<tr><th style="width:24%;">Özellik</th><th style="width:36%;">PaDiM</th><th style="color:#2F7A31;">PatchCore</th></tr>
+<tr><td>“Normal” nerede?</td><td>Her noktanın istatistiğinde</td><td>Normal <b>yamaların hafızasında</b></td></tr>
+<tr><td>Konum</td><td>Yalnızca aynı noktayla kıyaslar</td><td><b>Konumdan bağımsız</b>: tüm hafızayla kıyaslar</td></tr>
+<tr><td>Harita ızgarası</td><td>64×64</td><td>32×32 (daha kaba)</td></tr>
+<tr><td>Hazırlık süresi</td><td>15 saniyeden kısa</td><td>1,5–6 dakika (coreset seçimi)</td></tr>
+</table>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Görüntüler: VisA (Amazon), CC BY 4.0</p><p class="pnum"></p></div>
 </section>

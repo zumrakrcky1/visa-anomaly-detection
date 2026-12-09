@@ -1,0 +1,26 @@
+<section id="padim-sorunlar" style="gap:32px;">
+<div class="head">
+<p class="eyebrow">PADİM · KARŞILAŞTIĞIMIZ SORUNLAR</p>
+<h2>PaDiM'e özgü iki sorun ve Autoencoder'la ortak hatalar</h2>
+</div>
+<div class="cards" style="gap:28px;">
+<div class="card" style="padding:26px 32px;gap:10px;">
+<p class="kapsam yalniz">Yalnız PaDiM</p>
+<h3 style="font-size:32px;">Bellek: tüm özellikler 4 GB karta sığmayabilirdi</h3>
+<p style="font-size:24px;">pcb1'de 768 görüntü × 4.096 nokta × 100 boyut ≈ 1,3 GB; kovaryans hesabı bunun katlarını ister. <b>Çözüm:</b> toplamları paket paket biriktirip kovaryansı sonda hesaplamak.</p>
+</div>
+<div class="card" style="padding:26px 32px;gap:10px;">
+<p class="kapsam yalniz">Yalnız PaDiM · sınırlılık</p>
+<h3 style="font-size:32px;">Konum varsayımı kapsüllerde çöküyor</h3>
+<p style="font-size:24px;">Her nokta yalnızca kendi konumuyla kıyaslanıyor; kapsüller her görüntüde başka yerde. Kapsüllerde Image AUROC <b>0,61</b>. Bu bir kod hatası değil, yöntemin varsayımı; sonuçlarda haritalarla göstereceğiz.</p>
+</div>
+</div>
+<table class="tbl sik" style="font-size:23px;">
+<tr><th style="width:30%;">Ortak hata (ayrıntısı Autoencoder bölümünde)</th><th style="width:44%;">PaDiM'de ne oldu?</th><th>Hangi yöntemlerde?</th></tr>
+<tr><td>Maskeler boş görünüyordu (255 / 1)</td><td>İlk PaDiM'i kurarken fark edildi: Pixel AUROC hesaplanamıyordu</td><td><span class="kapsam ortak">Ortak · AE ve PaDiM</span></td></tr>
+<tr><td>Dice eşiği test maskelerinden</td><td>Eşik artık normal validation görüntülerinden</td><td><span class="kapsam ortak">Ortak · AE ve PaDiM</span></td></tr>
+<tr><td>Kendi veri bölmemiz, maske eşleştirme, tekrarlanabilirlik</td><td>Resmî bölme, birebir dosya adı, deterministik mod</td><td><span class="kapsam ortak">Ortak · AE ve PaDiM</span></td></tr>
+<tr><td>AUPRO 1'i aştı, oracle yorumu</td><td>pcb1'de gerçek Dice (0,261) oracle Dice'ı (0,252) geçti</td><td><span class="kapsam ortak">Ortak · üç yöntem</span></td></tr>
+</table>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

@@ -97,17 +97,24 @@ def kayip_slayti() -> str:
         paneller.append(
             f'<div class="grp" style="gap:8px;">{svg(f"{kat}: V4 eğitim ve doğrulama kaybı, epoch 1-60", g)}'
             f'<p class="glabel">{kat}</p><p class="note">{son}</p></div>')
-    return f"""<section id="ae-kayip">
+    # Altta üç açıklama kartı olduğu için grafikler küçültülerek gösterilir (viewBox aynı kalır).
+    grafikler = "".join(paneller).replace(f'width="{W}" height="{H}"', 'width="400" height="341"')
+    return f"""<section id="ae-kayip" style="gap:28px;">
 <div class="head">
-<p class="eyebrow">AUTOENCODER V4 · EĞİTİM EĞRİLERİ</p>
+<p class="eyebrow">AUTOENCODER V4 · EĞİTİM VE DOĞRULAMA EĞRİLERİ</p>
 <h2>Eğitim ve doğrulama kaybı birlikte düştü</h2>
 </div>
 <div class="legend">
 <div class="litem"><div class="sw ae"></div><p>Eğitim kaybı (normal görüntüler)</p></div>
 <div class="litem"><div class="sw" style="background:{VURGU};"></div><p>Doğrulama kaybı (ayrılmış %15 normal, kesikli)</p></div>
 </div>
-<div class="chart" style="gap:40px;align-items:flex-start;">
-{"".join(paneller)}
+<div class="chart" style="gap:100px;align-items:flex-start;justify-content:center;">
+{grafikler}
+</div>
+<div class="cards" style="gap:28px;">
+<div class="card" style="padding:22px 28px;gap:8px;"><h3 style="font-size:28px;">1. Hızlı düşüş, sonra yatay</h3><p style="font-size:22px;">İlk 10 epoch'ta iki kayıp hızla düşüyor; 20–60. epoch'larda yataylaşıp kararlı hâle geliyor.</p></div>
+<div class="card" style="padding:22px 28px;gap:8px;"><h3 style="font-size:28px;">2. Birlikte düşme = genelleme</h3><p style="font-size:22px;">Doğrulama kaybı eğitim kaybıyla birlikte düşüp onunla çakışıyor; model normal veriyi ezberlemiyor (overfitting yok).</p></div>
+<div class="card" style="padding:22px 28px;gap:8px;border-left:8px solid {VURGU};"><h3 style="font-size:28px;">3. En iyi ağırlık, erken durdurma</h3><p style="font-size:22px;">En düşük doğrulama kaybını veren ağırlık saklanıyor; 15 epoch iyileşme olmazsa eğitim durur. V4'te 60 epoch'un tamamı sürdü.</p></div>
 </div>
 <div class="foot"><p>VisA Anomali Tespiti · Kayıp her 10 epoch'ta bir kaydedildi (logs/autoencoder.log)</p><p class="pnum"></p></div>
 </section>
