@@ -1,30 +1,41 @@
-<section id="yontem-ae">
+<section id="yontem-ae" style="gap:30px;">
 <div class="head">
 <p class="eyebrow">YÖNTEM 1 · AUTOENCODER</p>
-<h2>Autoencoder: yalnızca normali çizebilen ressam</h2>
+<h2>Autoencoder çalışma prensibi: normali öğren, farktan kusuru bul</h2>
 </div>
-<div class="split" style="gap:56px;">
-<div class="col" style="flex:none;width:600px;gap:24px;">
-<p class="tag ae">Eğitilen bir sinir ağı</p>
-<p style="font-size:28px;">Ağ, görüntüyü küçük bir özete <b>sıkıştırıp geri çizmeyi</b> öğrenir. Yalnızca normal ürünle eğitildiği için kusuru çizemez.</p>
-<p style="font-size:28px;"><b>Geri çizemediği yer = kusur.</b></p>
-<p style="font-size:28px;">En iyi sürümümüz <b>V4</b>, pikselleri değil, hazır bir ağın (ResNet18) gördüğü <b>özellikleri</b> yeniden üretiyor.</p>
-<p class="note">5 sürüm denedik: V1 basit ağ → V3 daha iyi mimari ve kayıp → V4 özellik uzayı → V5 gürültüyle eğitim.</p>
+<div class="flow">
+<div class="step"><p class="st">1. Giriş</p><p class="en">Input Image</p><p>Normal ürün görüntüsü</p></div>
+<p class="ok">→</p>
+<div class="step mavi"><p class="st">2. Kodlayıcı</p><p class="en">Encoder</p><p>Özellik çıkarımı, boyut küçültme</p></div>
+<p class="ok">→</p>
+<div class="step koyu"><p class="st">3. Darboğaz</p><p class="en">Bottleneck</p><p>Sıkıştırılmış temsil</p></div>
+<p class="ok">→</p>
+<div class="step mavi"><p class="st">4. Çözücü</p><p class="en">Decoder</p><p>Özetten görüntüyü geri oluşturma</p></div>
+<p class="ok">→</p>
+<div class="step"><p class="st">5. Yeniden üretim</p><p class="en">Reconstruction</p><p>Modelin çizdiği normal çıktı</p></div>
+<p class="ok">→</p>
+<div class="step cerceve"><p class="st">6. Hata hesabı</p><p class="en">Reconstruction Error</p><p>Orijinal ile çıktı arasındaki fark</p></div>
+<p class="ok">→</p>
+<div class="step vurgu"><p class="st">7. Anomali haritası</p><p class="en">Anomaly Map</p><p>Hata değerlerinin ısı haritası</p></div>
 </div>
-<div class="code" style="width:1008px;">
-<p class="ctitle">V4 FeatureAE · sadeleştirilmiş (train.py, anomaly_map.py)</p>
-<p class="ln cm"># Eğitim: özellikleri sıkıştır ve geri üret</p>
-<p class="ln">feats = extractor(x)  <span class="cm"># donuk ResNet18, 448 kanal</span></p>
-<p class="ln">pred = model(feats)  <span class="cm"># 448 → 64 → 448 kanal</span></p>
-<p class="ln">loss = <span class="hl">F.mse_loss(pred, feats)</span></p>
-<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ 0.5 * (1 - F.cosine_similarity(pred, feats)).mean()</p>
-<p class="ln">&#160;</p>
-<p class="ln cm"># Test: geri üretilemeyen yer = anomali</p>
-<p class="ln">f_in = extractor(x); f_rec = model(f_in)</p>
-<p class="ln">amap = <span class="hl">((f_in - f_rec) ** 2).mean(dim=1)</span></p>
-<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;&#160;+ 0.5 * (1 - F.cosine_similarity(f_in, f_rec))</p>
-<p class="ln">score = top_k_percent_mean(gaussian_blur(amap), 1.0)</p>
+<div class="split" style="gap:40px;align-items:stretch;">
+<div class="panel" style="flex:none;width:720px;padding:26px 32px;">
+<h3>Normal ve kusurlu ürün mantığı</h3>
+<div class="ornek">
+<div><img src="gorseller/cat_pcb1.jpg" alt="Normal sensör kartı"><p><b style="color:#2F7A31;">Normal:</b> eğitimde görüldü → <b>düşük hata</b></p></div>
+<div><img src="gorseller/anom_pcb1_1.jpg" alt="Kusurlu sensör kartı, kusur kırmızı çemberle işaretli"><p><b style="color:#B4501A;">Kusurlu:</b> hiç görülmedi → <b>yüksek hata</b></p></div>
 </div>
 </div>
-<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+<div class="panel cizgi" style="flex:1;padding:26px 32px;gap:12px;">
+<h3>Piksel AE ve V4 FeatureAE (DFR)</h3>
+<table class="tbl sik" style="font-size:22px;">
+<tr><th style="width:24%;">Özellik</th><th style="width:34%;">Piksel AE (V1–V3, V5)</th><th style="color:#3274A1;">V4 FeatureAE (ana model)</th></tr>
+<tr><td>Giriş / çıkış</td><td>256×256 RGB pikseller</td><td><b>ResNet18</b> özellikleri (layer1–3, 64×64×448)</td></tr>
+<tr><td>Darboğaz</td><td>Uzamsal sıkıştırma</td><td><b>448 → 64 → 448</b> kanal</td></tr>
+<tr><td>Kayıp / fark</td><td>L1, MSE, SSIM</td><td><b>MSE + 0,5×(1 − kosinüs)</b></td></tr>
+<tr><td>Güçlü yönü</td><td>Sıfırdan piksel öğrenir</td><td>Parlama ve ince dokuya dayanıklı</td></tr>
+</table>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Tek sınıflı (one-class) yeniden yapılandırma</p><p class="pnum"></p></div>
 </section>

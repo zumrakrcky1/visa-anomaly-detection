@@ -121,3 +121,35 @@ p { font-size: 30px; line-height: 1.45; margin: 0; }
 /* Kaynak bağlantısı */
 .ref { color: #B4501A; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .paper { background: #ECE8DF; border-radius: 16px; padding: 32px 36px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Akış şeması (yöntem slaytları) */
+.flow { display: flex; align-items: stretch; }
+.flow .ok { font-size: 30px; color: #14213D; align-self: center; padding: 0 8px; }
+.step { flex: 1; background: #FFFFFF; border: 2px solid #14213D; border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; justify-content: center; gap: 2px; text-align: center; }
+.step p { font-size: 17px; line-height: 1.25; color: #4A5568; }
+.step .st { font-size: 21px; font-weight: 700; color: #14213D; }
+.step .en { font-size: 17px; color: #5B6473; }
+.step.mavi { background: #3274A1; border-color: #3274A1; }
+.step.koyu { background: #14213D; }
+.step.vurgu { background: #B4501A; border-color: #B4501A; }
+.step.mavi p, .step.koyu p, .step.vurgu p { color: #F7F5F0; }
+.step.koyu .st { color: #F2A65A; }
+.step.cerceve { border-color: #B4501A; }
+.step.cerceve .en { color: #B4501A; }
+
+/* Bilgi kutuları */
+.panel { background: #ECE8DF; border-radius: 16px; padding: 30px 36px; display: flex; flex-direction: column; gap: 16px; }
+.panel.cizgi { border-left: 8px solid #3274A1; }
+.panel h3 { font-size: 34px; }
+.ornek { display: flex; justify-content: space-around; gap: 24px; }
+.ornek > div { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 340px; }
+.ornek img { width: 170px; height: 170px; border-radius: 12px; object-fit: cover; }
+.ornek p { font-size: 23px; text-align: center; line-height: 1.3; }
+
+/* Sorunun hangi yöntemleri etkilediği */
+.kapsam { font-size: 20px; font-weight: 600; border-radius: 999px; padding: 4px 16px; white-space: nowrap; align-self: flex-start; }
+.kapsam.yalniz { background: #14213D; color: #F7F5F0; }
+.kapsam.ortak { background: #F6E6D8; color: #8A3D12; border: 2px solid #B4501A; }
+.tbl .kapsam { display: inline-block; font-size: 18px; padding: 3px 12px; }
+.tbl.sik th { padding-bottom: 10px; }
+.tbl.sik td { padding: 9px 14px 9px 0; }

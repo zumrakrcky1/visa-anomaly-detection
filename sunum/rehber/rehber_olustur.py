@@ -26,8 +26,10 @@ import olustur  # noqa: E402  (sunum/olustur.py)
 from sorular import EK_QA, GLOSSARY, QA  # noqa: E402
 
 # Bölümler slayt kimliğiyle tanımlı; numaralar sunum.json sırasından hesaplanır.
-BOLUM_BASLARI = {"cover": "Giriş", "fikir": "Yöntemler", "olcum": "Ölçüm",
-                 "hatalar-giris": "Karşılaştığımız hatalar", "sonuc-tespit": "Sonuçlar", "sonuc-ozet": "Kapanış"}
+BOLUM_BASLARI = {"cover": "Giriş", "fikir": "Ortak fikir ve ölçüm", "yontem-ae": "Autoencoder ve sorunları",
+                 "yontem-padim": "PaDiM ve sorunları", "yontem-patchcore": "PatchCore ve sorunları",
+                 "sonuc-tespit": "Sonuçlar", "ae-yolculuk": "Autoencoder geliştirme süreci",
+                 "karsilastirma": "Kıyaslama", "sonuc-ozet": "Kapanış"}
 
 CSS = """
 @page { size: A4; margin: 14mm 15mm; }
@@ -95,7 +97,7 @@ def main() -> None:
 <p>Her sayfada bir slayt var. <b>“Ne anlatılacak”</b> bölümü slayt gösterilirken söylenebilecek metindir; kelimesi kelimesine okumak gerekmez.</p>
 <p><b>“Gelebilecek soru”</b> kutusu, o slaytta dinleyicinin sorabileceği bir soruyu ve kısa cevabını içerir.</p>
 <p>Son sayfada sunumda geçen terimlerin sade açıklamaları var.</p>
-<p>Toplam anlatım süresi, slayt başına yaklaşık 40–60 saniyeyle <b>20–25 dakika</b>.</p></div>
+<p>Toplam anlatım süresi, slayt başına yaklaşık 40–60 saniyeyle <b>25–35 dakika</b>.</p></div>
 <table class="toc">{''.join(f"<tr><td>{n}</td><td>{s}</td></tr>" for n, s in BOLUMLER.items())}</table></div>"""]
 
         for n, sid in enumerate(sira, 1):

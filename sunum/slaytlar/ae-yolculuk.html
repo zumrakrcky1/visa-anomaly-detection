@@ -1,19 +1,52 @@
-<section id="ae-yolculuk">
+<section id="ae-yolculuk" style="gap:32px;">
 <div class="head">
-<p class="eyebrow">AUTOENCODER · BEŞ SÜRÜMÜN HİKÂYESİ</p>
-<h2>En büyük sıçrama: pikseller yerine özellikleri yeniden üretmek</h2>
+<p class="eyebrow">AUTOENCODER · GELİŞTİRME SÜRECİ</p>
+<h2>Beş sürüm: her adımda hangi sorunu çözdük?</h2>
 </div>
-<p class="lead" style="font-size:28px;">Her sürümde tek bir şeyi değiştirdik. Ortalama Image AUROC (0,5 = yazı tura):</p>
-<div class="hgroup" style="gap:18px;">
-<div class="hrow"><p class="hname" style="width:230px;">V1 · basit ağ</p><div class="hbar ae" style="width:439px;"></div><p class="hval" style="width:70px;">0,61</p><p style="font-size:24px;color:#5B6473;">ham piksel farkı</p></div>
-<div class="hrow"><p class="hname" style="width:230px;">V2</p><div class="hbar ae" style="width:483px;"></div><p class="hval" style="width:70px;">0,67</p><p style="font-size:24px;color:#5B6473;">+ haritayı yumuşatma (aynı model)</p></div>
-<div class="hrow"><p class="hname" style="width:230px;color:#5B6473;">V3 · algısal fark</p><div class="hbar ae" style="width:429px;opacity:0.45;"></div><p class="hval" style="width:70px;">0,60</p><p style="font-size:24px;color:#5B6473;">denendi, geriledi</p></div>
-<div class="hrow"><p class="hname" style="width:230px;">V3 · ResAE</p><div class="hbar ae" style="width:573px;"></div><p class="hval" style="width:70px;">0,80</p><p style="font-size:24px;color:#5B6473;">+ residual bloklar, SSIM kaybı</p></div>
-<div class="hrow"><p class="hname" style="width:230px;">V5 · gürültülü</p><div class="hbar ae" style="width:580px;"></div><p class="hval" style="width:70px;">0,81</p><p style="font-size:24px;color:#5B6473;">+ girdiye gürültü ve maske</p></div>
-<div class="hrow"><p class="hname" style="width:230px;font-weight:700;">V4 · FeatureAE</p><div class="hbar ae" style="width:642px;background:#14213D;"></div><p class="hval" style="width:70px;">0,89</p><p style="font-size:24px;color:#5B6473;">+ ResNet18 özellik uzayı</p></div>
+<div class="cards" style="gap:20px;align-items:stretch;">
+<div class="card" style="padding:24px 24px 28px;gap:10px;">
+<p class="eyebrow" style="font-size:19px;letter-spacing:2px;">V1 · BASELINE</p>
+<h3 style="font-size:27px;">ConvAutoencoder</h3>
+<p class="num" style="font-size:60px;color:#5B6473;">0,611</p>
+<p style="font-size:20px;"><b>Sorun:</b> bulanıklık ve checkerboard bozulması.</p>
+<p style="font-size:20px;"><b>Değişim:</b> 4 katmanlı Conv2d / ConvTranspose2d, MSE, 100 epoch, ham L1 + maks. skor.</p>
+<p style="font-size:20px;color:#B4501A;"><b>Sonuç:</b> piksel gürültüsü baskın.</p>
 </div>
-<div style="border-left:8px solid #B4501A;padding:8px 0 8px 32px;">
-<p style="font-size:28px;color:#14213D;"><b>Neden V4?</b> Piksel tabanlı modeller sensör kartının parlak, ince yüzeyini normalde bile iyi çizemiyor (V3: pcb1'de 0,68). V4 aynı fikri “ağın gördüğü” özelliklerde uyguluyor: pcb1'de 0,91.</p>
+<div class="card" style="padding:24px 24px 28px;gap:10px;">
+<p class="eyebrow" style="font-size:19px;letter-spacing:2px;">V2 · SON İŞLEME</p>
+<h3 style="font-size:27px;">Harita iyileştirme</h3>
+<p class="num" style="font-size:60px;color:#3274A1;">0,671</p>
+<p style="font-size:20px;"><b>Sorun:</b> tek bir gürültü pikseli skoru bozuyordu.</p>
+<p style="font-size:20px;"><b>Değişim:</b> V1 ağırlıkları aynen (yeni eğitim yok); Gaussian blur (σ = 2,5) + en yüksek %1'in ortalaması.</p>
+<p style="font-size:20px;color:#2F7A31;"><b>Sonuç:</b> +0,060.</p>
 </div>
-<div class="foot"><p>VisA Anomali Tespiti · Çubuk uzunluğu 0–1 ölçeğinde</p><p class="pnum"></p></div>
+<div class="card" style="padding:24px 24px 28px;gap:10px;">
+<p class="eyebrow" style="font-size:19px;letter-spacing:2px;">V3 · RESIDUAL AE</p>
+<h3 style="font-size:27px;">Yapısal yeniden üretim</h3>
+<p class="num" style="font-size:60px;color:#3274A1;">0,796</p>
+<p style="font-size:20px;"><b>Sorun:</b> ConvTranspose deseni ve detay kaybı.</p>
+<p style="font-size:20px;"><b>Değişim:</b> residual blok + bilinear büyütme; 0,5·L1 + 0,1·MSE + 0,4·(1−SSIM); kosinüs öğrenme oranı.</p>
+<p style="font-size:20px;"><b>Not:</b> algısal (perceptual) fark 0,597'de kaldı.</p>
+</div>
+<div class="card" style="padding:24px 24px 28px;gap:10px;">
+<p class="eyebrow" style="font-size:19px;letter-spacing:2px;">V5 · DENOISING AE</p>
+<h3 style="font-size:27px;">Gürültülü eğitim</h3>
+<p class="num" style="font-size:60px;color:#3274A1;">0,806</p>
+<p style="font-size:20px;"><b>Sorun:</b> model kusuru “onararak” yakalayabilir mi?</p>
+<p style="font-size:20px;"><b>Değişim:</b> V3 mimarisi + Gauss gürültüsü (std = 0,08) + 4 adet 24×24 blok maskeleme → temiz hedef.</p>
+<p style="font-size:20px;color:#B4501A;"><b>Sonuç:</b> V4 geçilemedi.</p>
+</div>
+<div class="card" style="padding:24px 24px 28px;gap:10px;background:#14213D;border-top:8px solid #F2A65A;">
+<p class="eyebrow" style="font-size:19px;letter-spacing:2px;color:#F2A65A;">V4 · ANA MODEL (DFR)</p>
+<h3 style="font-size:27px;color:#F7F5F0;">FeatureAutoencoder</h3>
+<p class="num" style="font-size:60px;color:#F2A65A;">0,892</p>
+<p style="font-size:20px;color:#C9D3E3;"><b style="color:#F7F5F0;">Sorun:</b> piksel modelleri parlak pcb1'de yetersiz.</p>
+<p style="font-size:20px;color:#C9D3E3;"><b style="color:#F7F5F0;">Değişim:</b> donuk ResNet18 (layer1–3, 64×64×448) → 64 kanal darboğaz; MSE + 0,5·(1−kosinüs).</p>
+<p style="font-size:20px;color:#8FD694;font-weight:600;">pcb1 0,905 · pipe 0,968 · AUPRO 0,899 · Dice 0,188</p>
+</div>
+</div>
+<div style="border-left:8px solid #B4501A;padding:6px 0 6px 32px;">
+<p style="font-size:25px;color:#14213D;"><b>Önemli ayrım:</b> sürüm numaraları geliştirme sırasını göstermez. <b>V5</b>, V3 mimarisi üzerinde gürültüyle eğitim denemesidir; pikseller yerine derin özellikleri yeniden üreten <b>V4 (FeatureAE)</b> en güçlü Autoencoder'ımızdır. Ana sürümü resmî bölmenin sonuçlarını görmeden, önceden V4 olarak sabitledik.</p>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Sayılar: resmî bölmede ortalama Image AUROC</p><p class="pnum"></p></div>
 </section>

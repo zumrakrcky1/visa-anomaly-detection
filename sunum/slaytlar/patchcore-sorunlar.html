@@ -1,0 +1,29 @@
+<section id="patchcore-sorunlar" style="gap:32px;">
+<div class="head">
+<p class="eyebrow">PATCHCORE · KARŞILAŞTIĞIMIZ SORUNLAR</p>
+<h2>PatchCore'a özgü üç sorun ve üç yöntemde ortak hatalar</h2>
+</div>
+<div class="cards" style="gap:28px;">
+<div class="card" style="padding:26px 30px;gap:10px;">
+<p class="kapsam yalniz">Yalnız PatchCore</p>
+<h3 style="font-size:30px;">Yöntem projede yoktu</h3>
+<p style="font-size:23px;">Başta yalnızca boş bir şablondu. <b>Çözüm:</b> makaleye göre baştan yazdık: WideResNet50 yamaları, greedy coreset, en yakın komşu.</p>
+</div>
+<div class="card" style="padding:26px 30px;gap:10px;">
+<p class="kapsam yalniz">Yalnız PatchCore</p>
+<h3 style="font-size:30px;">Hafıza 4 GB karta sığmazdı</h3>
+<p style="font-size:23px;">pcb1'de 786.432 yama × 1.024 boyut, float32'de ≈ 3,2 GB. <b>Çözüm:</b> hafıza CPU'da float16 (≈ 1,6 GB); coreset 128 boyuta izdüşümle; en yakın komşu 2.048'lik parçalarla.</p>
+</div>
+<div class="card" style="padding:26px 30px;gap:10px;">
+<p class="kapsam yalniz">Yalnız PatchCore · sınırlılık</p>
+<h3 style="font-size:30px;">Harita kaba</h3>
+<p style="font-size:23px;">Yamalar 32×32 ızgarada; harita 256×256'ya büyütülünce leke kusurdan geniş çıkıyor. Kusuru iyi buluyor ama sınırını kaba çiziyor (sonuçlarda).</p>
+</div>
+</div>
+<table class="tbl sik" style="font-size:23px;">
+<tr><th style="width:34%;">Ortak hata</th><th style="width:42%;">PatchCore'da ne oldu?</th><th>Hangi yöntemlerde?</th></tr>
+<tr><td>Maske 255 / 1, Dice eşiği, veri bölmesi, maske eşleştirme, tekrarlanabilirlik</td><td>PatchCore'u yazdığımız aşamada düzeltildi; PatchCore'un hiçbir sonucu bu hatalarla üretilmedi</td><td><span class="kapsam ortak">Ortak · AE ve PaDiM</span></td></tr>
+<tr><td>AUPRO 1'i aştı, oracle yorumu</td><td>Ortak ölçüm kodunda düzeltildi; PatchCore sonuçları da düzeltilmiş kodla</td><td><span class="kapsam ortak">Ortak · üç yöntem</span></td></tr>
+</table>
+<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+</section>

@@ -1,30 +1,42 @@
-<section id="yontem-padim">
+<section id="yontem-padim" style="gap:30px;">
 <div class="head">
 <p class="eyebrow">YÖNTEM 2 · PADİM</p>
-<h2>PaDiM: her nokta için “normal” neye benzer?</h2>
+<h2>PaDiM: her nokta için normalin istatistiğini çıkar</h2>
 </div>
-<div class="split" style="gap:56px;">
-<div class="col" style="flex:none;width:600px;gap:24px;">
-<p class="tag padim">Ağ eğitilmez, yalnızca istatistik</p>
-<p style="font-size:28px;">Görüntüyü 64×64 noktalık bir ızgara olarak düşünün. Her nokta için, normal ürünlerde orada görülenin <b>ortalamasını ve yayılımını</b> çıkarır.</p>
-<p style="font-size:28px;">Testte: o noktadaki görüntü bu özetten <b>ne kadar uzak?</b> (Mahalanobis uzaklığı)</p>
-<p style="font-size:28px;">Hızlı: kategori başına <b>15 saniyeden kısa</b>.</p>
-<p class="note">Varsayımı: nesne her görüntüde aynı yerde durur. Bu varsayım sonuçlarda belirleyici olacak.</p>
+<div class="flow">
+<div class="step"><p class="st">1. Giriş</p><p class="en">Input Image</p><p>Normal ürün görüntüsü</p></div>
+<p class="ok">→</p>
+<div class="step mavi"><p class="st">2. Hazır ağ</p><p class="en">Pretrained CNN</p><p>Donuk ResNet18, layer1–3 (448 kanal)</p></div>
+<p class="ok">→</p>
+<div class="step mavi"><p class="st">3. Kanal seçimi</p><p class="en">Random Subset</p><p>448 → rastgele 100 kanal</p></div>
+<p class="ok">→</p>
+<div class="step koyu"><p class="st">4. Nokta başına Gauss</p><p class="en">Per-position Gaussian</p><p>64×64 noktada ortalama + kovaryans</p></div>
+<p class="ok">→</p>
+<div class="step cerceve"><p class="st">5. Uzaklık</p><p class="en">Mahalanobis Distance</p><p>Test noktası özetten ne kadar sapıyor?</p></div>
+<p class="ok">→</p>
+<div class="step"><p class="st">6. Yumuşatma</p><p class="en">Gaussian Blur</p><p>σ = 4</p></div>
+<p class="ok">→</p>
+<div class="step vurgu"><p class="st">7. Anomali haritası</p><p class="en">Anomaly Map</p><p>Uzaklıkların ısı haritası</p></div>
 </div>
-<div class="code" style="width:1008px;">
-<p class="ctitle">methods/padim/model.py ve anomaly_map.py</p>
-<p class="ln cm"># Eğitim: her konum için ortalama ve kovaryans</p>
-<p class="ln">mean = self.sum / self.n</p>
-<p class="ln">cov = (self.sum_outer</p>
-<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;&#160;- self.n * mean.unsqueeze(2) * mean.unsqueeze(1))</p>
-<p class="ln">&#160;&#160;&#160;&#160;&#160;&#160;/ (self.n - 1)</p>
-<p class="ln">cov_inv = torch.linalg.inv(cov + <span class="hl">0.01 * identity</span>)</p>
-<p class="ln">&#160;</p>
-<p class="ln cm"># Test: Mahalanobis uzaklığı, her konum için</p>
-<p class="ln">delta = embedding - mean  <span class="cm"># (L, B, d)</span></p>
-<p class="ln">weighted = torch.bmm(delta, cov_inv)</p>
-<p class="ln">dist = <span class="hl">(weighted * delta).sum(dim=-1).sqrt()</span></p>
+<div class="split" style="gap:40px;align-items:stretch;">
+<div class="panel" style="flex:none;width:720px;padding:26px 32px;">
+<h3>Normal ve kusurlu ürün mantığı</h3>
+<div class="ornek">
+<div><img src="gorseller/cat_pipe_fryum.jpg" alt="Normal cips"><p><b style="color:#2F7A31;">Normal:</b> her nokta, oradaki normal dağılıma yakın → <b>küçük uzaklık</b></p></div>
+<div><img src="gorseller/anom_pipe_fryum_1.jpg" alt="Kusurlu cips, kusur kırmızı çemberle işaretli"><p><b style="color:#B4501A;">Kusurlu:</b> o noktadaki özellik dağılımın dışında → <b>büyük uzaklık</b></p></div>
 </div>
 </div>
-<div class="foot"><p>VisA Anomali Tespiti</p><p class="pnum"></p></div>
+<div class="panel cizgi" style="flex:1;padding:26px 32px;gap:12px;border-left-color:#E1812C;">
+<h3>Autoencoder ve PaDiM</h3>
+<table class="tbl sik" style="font-size:22px;">
+<tr><th style="width:24%;">Özellik</th><th style="width:36%;">Autoencoder V4</th><th style="color:#A8561A;">PaDiM</th></tr>
+<tr><td>Öğrenme</td><td>Ağ eğitilir (60 epoch)</td><td><b>Eğitim yok</b>, yalnızca istatistik</td></tr>
+<tr><td>“Normal” nerede?</td><td>Ağın ağırlıklarında</td><td>Her noktanın <b>ortalama + kovaryansında</b></td></tr>
+<tr><td>Anomali skoru</td><td>Yeniden üretim hatası</td><td><b>Mahalanobis uzaklığı</b></td></tr>
+<tr><td>Hazırlık süresi</td><td>Kategori başına dakikalar</td><td>Kategori başına <b>15 saniyeden kısa</b></td></tr>
+</table>
+<p class="note" style="font-size:22px;">Varsayım: nesne her görüntüde aynı yerde durur. Bu varsayım sonuçlarda belirleyici olacak.</p>
+</div>
+</div>
+<div class="foot"><p>VisA Anomali Tespiti · Görüntüler: VisA (Amazon), CC BY 4.0</p><p class="pnum"></p></div>
 </section>

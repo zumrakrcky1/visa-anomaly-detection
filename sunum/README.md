@@ -1,6 +1,6 @@
 # Sunum
 
-Projenin Türkçe sunumu (32 slayt) ve sunum rehberi. Slaytlar düz HTML + CSS olarak yazıldı. Bir metin düzenleyiciyle değiştirilip tek komutla yeniden üretilebilir.
+Projenin Türkçe sunumu (35 slayt) ve sunum rehberi. Slaytlar düz HTML + CSS olarak yazıldı. Bir metin düzenleyiciyle değiştirilip tek komutla yeniden üretilebilir.
 
 ## Hazır dosyalar
 
@@ -39,8 +39,6 @@ PDF ve rehber için Microsoft Edge veya Google Chrome gerekir (betik kendisi bul
 | Görseller | `gorseller/` (nitel karşılaştırma şekilleri `../docs/figures/` altından gelir) |
 | Rehberdeki anlatım metni | `rehber/notlar.json` |
 | Rehberdeki sorular ve sözlük | `rehber/sorular.py` |
-
-**Önce doldurulması gerekenler:** `slaytlar/cover.html` ve `slaytlar/kapanis.html` içindeki `[Ekip üyelerinin adları]` ve `[Ders adı]`.
 
 ### Slayt dosyalarının yapısı
 

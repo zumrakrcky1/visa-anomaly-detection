@@ -1,0 +1,26 @@
+<section id="ae-ek-deneyler" style="gap:32px;">
+<div class="head">
+<p class="eyebrow">AUTOENCODER · EK DENEYLER (NOTEBOOK)</p>
+<h2>Sürümler dışında hangi bileşenleri de sınadık?</h2>
+</div>
+<div class="cards" style="gap:24px;align-items:stretch;">
+<div class="card" style="padding:28px 30px;gap:14px;">
+<h3 style="font-size:30px;">1. Anomali haritası türleri (V3)</h3>
+<p style="font-size:23px;">l1_raw, mse_raw, v2_smooth, multiscale_l1, ssim ve fusion_l1_mse_ssim karşılaştırıldı. Çok ölçekli L1 piksel AUROC'u artırdı; yalnız ssim haritası parlak pcb1'de geriledi.</p>
+</div>
+<div class="card" style="padding:28px 30px;gap:14px;">
+<h3 style="font-size:30px;">2. Eşikleme ve 1×1 darboğaz</h3>
+<p style="font-size:23px;">Sabit, %99,5 val, Otsu ve uyarlamalı (ortalama + 2,5·std) eşikler denendi: Otsu başarısız oldu, uyarlamalı eşik pcb1'de öne çıktı. Dağınık kapsüller için denenen 1×1 mimari uzamsal bağlamı kaybedince elendi.</p>
+</div>
+<div class="card" style="padding:28px 30px;gap:14px;">
+<h3 style="font-size:30px;">3. Normal doğrulama kalibrasyonu</h3>
+<p style="font-size:23px;">Normal val haritalarının tabanını (ortalama + 0,5·std) çıkarmak üç kategoride de Dice'ı yükseltti; ama pcb1'de Pixel AUROC düştüğü için bir ödünleşim olarak raporlandı.</p>
+</div>
+<div class="card" style="padding:28px 30px;gap:14px;border-top:8px solid #B4501A;">
+<h3 style="font-size:30px;">4. V4+V3 füzyonu ve sızıntısız ayar</h3>
+<p style="font-size:23px;">Normal val ölçeğiyle birleştirilen V4+V3 haritası pcb1 gövdesindeki taban ısısını temizledi. Ayar seçimi, test verisine dokunmadan val üzerinde sentetik kusurlarla doğrulandı.</p>
+</div>
+</div>
+<p class="note">Bu keşif deneyleri eski bölmede, autoencoder.ipynb içinde yapıldı; üç yöntemin ana karşılaştırması resmî bölmede, önceden sabitlenen V4 ile yürütüldü.</p>
+<div class="foot"><p>VisA Anomali Tespiti · Ayrıntılar: methods/autoencoder/autoencoder.ipynb</p><p class="pnum"></p></div>
+</section>
