@@ -51,7 +51,7 @@ Autoencoder yalnızca normal görüntülerle, girdisini yeniden üretmek üzere 
 | V4 | Donuk ResNet18 (layer1–3, 448 kanal) özelliklerini yeniden üreten AE (DFR) | MSE + 0.5·kosinüs, 60 epoch | Özellik uzayında L2 + kosinüs farkı |
 | V5 | V3 mimarisi, denoising | Girdiye Gaussian gürültü + rastgele blok maskeleme | Yumuşatılmış L1 |
 
-Ana karşılaştırmada Autoencoder'ı **V4_FeatureAE** temsil eder. Bu seçim test sonuçlarına bakılmadan, önceki deneylerde (eski bölmede) en iyi çıkan varyant olarak `config.AE_MAIN_VARIANT` ile sabitlenmiştir.
+Ana karşılaştırmada Autoencoder'ı **V4_FeatureAE** temsil eder. Bu seçim, resmî bölmedeki sonuçlar görülmeden, önceki deneylerde (eski bölmede) en iyi çıkan varyant olarak `config.AE_MAIN_VARIANT` ile sabitlenmiştir. Seçim tamamen bağımsız değildir: eski bölmenin test sonuçlarına dayanır ve kusurlu test görüntüleri iki bölmede büyük ölçüde ortaktır. Ancak V4 ile ondan sonraki en iyi varyant arasındaki fark büyüktür (ortalama Image AUROC 0.892'ye karşı V5'in 0.806'sı); seçim resmî bölmede yapılsaydı da değişmezdi.
 
 V4'ün donuk bir ImageNet ResNet18 kullandığını belirtmek gerekir. Dolayısıyla üç yöntemin üçü de önceden eğitilmiş özelliklerden yararlanır. Görüntüyü piksel düzeyinde, tamamen sıfırdan eğitilen en güçlü varyant **V3**'tür (Bölüm 4).
 
@@ -178,9 +178,9 @@ Piksel uzayındaki Autoencoder'da iki tasarım kararının etkisi ayrıca ölç�
 
 - **ConvTranspose açık ara en kötü seçimdir.** Ortalama Image AUROC 0.688'dir ve pcb1'de 0.415'e, yani rastgele tahminin altına düşer. Muhtemel neden şudur: ConvTranspose'un ürettiği damalı (checkerboard) desen, normal görüntülerde de yüksek yeniden yapılandırma hatası üretir. Bu hata, kartın ince ve tekrarlayan yapısıyla birleşince normal ile kusurlu ayrılamaz. Bilinear upsample ile bu sorun ortadan kalkar. V3'te bilinear tercih edilmesinin gerekçesi budur.
 - **Bilinear yukarı örneklemede alt örnekleme türü ikincil önemdedir.** Üç varyant 0.830–0.847 aralığındadır. MaxPool bütün piksel ve bölge metriklerinde hafifçe öndedir.
-- **SSIM içeren kayıplar en iyisidir.** Yalnız L1 en zayıf kayıptır (0.811). Yapısal benzerliği ölçen SSIM eklendiğinde, özellikle pcb1'de 0.709'dan 0.844'e çıkılır. L1 + SSIM ile Combined arasındaki fark küçüktür: L1 + SSIM tespitte, Combined Pixel AP ve AUPRO'da öndedir.
+- **Yalnız L1'e SSIM eklemek belirgin iyileştirir.** Yalnız L1 en zayıf kayıptır (0.811). Yapısal benzerliği ölçen SSIM eklendiğinde ortalama 0.869'a, pcb1'de 0.709'dan 0.844'e çıkılır. Bu, SSIM içeren her kaybın en iyi olduğu anlamına gelmez: yalnız MSE (0.861), SSIM içeren Combined'dan (0.847) daha iyidir. L1 + SSIM ile Combined arasındaki fark küçüktür: L1 + SSIM tespitte, Combined Pixel AP ve AUPRO'da öndedir.
 - **Farklar küçüktür ve tek tohumla ölçülmüştür.** 0.01–0.02 düzeyindeki farkların gürültü olabileceği unutulmamalıdır. Yalnızca ConvTranspose'un ve yalnız L1'in geride kalması güçlü bir bulgudur.
-- **Daha küçük bir piksel AE yarışabilir.** Ablasyondaki küçük model (latent 48 kanal, 40 epoch) capsules'ta 0.878'e ulaşır. Bu, V3 ResAE'nin (0.842) ve V4 FeatureAE'nin (0.803) üzerindedir. Ancak pcb1'de 0.77–0.84'te kalır ve V4'ün (0.905) gerisindedir. Kapsüllerde piksel düzeyindeki renk ve şekil bilgisi yeterlidir. Parlak ve ince yapılı kartta ise önceden eğitilmiş özellikler belirleyicidir.
+- **Aynı piksel AE, daha kısa eğitimle daha iyi.** Ablasyon modelleri V3 ile aynı büyüklüktedir (latent 48 kanal, yaklaşık 1.03 M parametre); Stride + Bilinear varyantı V3'ün mimarisinin birebir aynısıdır. Fark eğitimdedir: V3 80 epoch ve girdiye σ = 0.03 gürültüyle, ablasyon modelleri 40 epoch ve gürültüsüz eğitilmiştir. Buna rağmen ablasyon modelleri ortalamada V3'ün (0.796) üzerindedir (Stride + Bilinear 0.830, MaxPool + Bilinear 0.847). Bir hipotez, uzun eğitilen Autoencoder'ın fazla genelleşip kusurlu bölgeleri de iyi yeniden üretmesi ve böylece kusurda hatanın yükselmemesidir. Bu ayrıca test edilmemiştir ve tek tohumla ölçülmüştür. MaxPool + Bilinear modeli capsules'ta 0.878'e ulaşır; bu, V3'ün (0.842) ve V4 FeatureAE'nin (0.803) üzerindedir. Ancak pcb1'de 0.77–0.84'te kalır ve V4'ün (0.905) gerisindedir. Kapsüllerde piksel düzeyindeki renk ve şekil bilgisi yeterlidir. Parlak ve ince yapılı kartta ise önceden eğitilmiş özellikler belirleyicidir.
 
 
 ## 5. Tartışma
@@ -207,7 +207,7 @@ Aynı yeniden yapılandırma fikrini ImageNet özellik uzayında uygulayan V4, p
 
 **Test üzerinde ayar yapmanın etkisi küçük.** Test sonuçlarına bakılarak ayarlanmış V4 harita parametreleri ortalama Image AUROC'u yalnızca +0.005 artırmıştır. Önceden sabitlenmiş ana varyantın sonuçları bu yüzden güvenilirdir.
 
-**Literatürle tutarlılık.** PatchCore sonuçlarımız (capsules 0.74, pipe_fryum 0.99, pcb1 0.97) literatürde VisA için bildirilen değerlerle aynı mertebededir. Bu, uygulamanın doğruluğuna dair bir işarettir.
+**Literatürle tutarlılık.** VisA makalesi (Zou vd., 2022) kategori bazında sonucu yalnızca PaDiM için verir; karşılaştırma bu yüzden PaDiM üzerinden yapılmıştır. Makalenin ResNet-50 ile bildirdiği Image AUROC değerleri capsules 0.66, pcb1 0.92, pipe_fryum 0.97'dir; bizim ResNet18 ile elde ettiğimiz değerler 0.61, 0.89 ve 0.90'dır. Değerlerimiz biraz düşük ama aynı mertebededir ve iki çalışmada da capsules açık ara en zor kategoridir. Bu, uygulamanın doğruluğuna dair bir işarettir. PatchCore için kategori bazında karşılaştırılabilir bir kaynak değerimiz yoktur.
 
 ## 6. Sınırlılıklar
 

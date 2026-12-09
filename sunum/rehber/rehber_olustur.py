@@ -23,7 +23,7 @@ sys.path.insert(0, str(SUNUM))
 sys.path.insert(0, str(REHBER))
 
 import olustur  # noqa: E402  (sunum/olustur.py)
-from sorular import GLOSSARY, QA  # noqa: E402
+from sorular import EK_QA, GLOSSARY, QA  # noqa: E402
 
 # Bölümler slayt kimliğiyle tanımlı; numaralar sunum.json sırasından hesaplanır.
 BOLUM_BASLARI = {"cover": "Giriş", "fikir": "Yöntemler", "olcum": "Ölçüm",
@@ -103,9 +103,9 @@ def main() -> None:
             gorsel = slayt_goruntusu(tarayici, sunum_yolu, n, tmp / f"s{n}.png")
             bilgi = notlar.get(sid, {"baslik": sid, "not": "(Bu slayt için not yazılmamış: sunum/rehber/notlar.json)"})
             bolum = f'<p class="sec">{BOLUMLER[n].upper()}</p>' if n in BOLUMLER else ""
-            soru = QA.get(sid)
-            qa = (f'<div class="qa"><p class="qh">Gelebilecek soru</p><p class="q">“{html.escape(soru[0])}”</p>'
-                  f'<p>{html.escape(soru[1])}</p></div>') if soru else ""
+            sorular = ([QA[sid]] if sid in QA else []) + EK_QA.get(sid, [])
+            qa = "".join(f'<div class="qa"><p class="qh">Gelebilecek soru</p><p class="q">“{html.escape(s)}”</p>'
+                         f'<p>{html.escape(c)}</p></div>' for s, c in sorular)
             sayfalar.append(f"""<div class="page">{bolum}<p class="num">Slayt {n} / {len(sira)}</p><h2>{bilgi['baslik']}</h2>
 <img src="{gorsel}"><p class="lbl">Ne anlatılacak</p><p class="note">{bilgi['not']}</p>{qa}</div>""")
 
