@@ -131,10 +131,6 @@
     "baslik": "Tek bir kazanan yok; doğru yöntem ürüne bağlı",
     "not": "Toparlarsak: tek bir kazanan yok. PatchCore genel olarak en güçlü tespit yöntemi ve konumdan bağımsız, ama büyük bir hafıza tutuyor ve haritaları kaba. Autoencoder V4 dağınık nesnelerde en iyisi, kusur sınırını en iyi o çiziyor ve modeli çok küçük; karşılığında eğitim gerektiriyor. PaDiM, ürün hep aynı yerde duruyorsa saniyeler içinde hazır olan iyi bir seçenek, ama nesneler dağınıksa çöküyor. Bu projeden çıkardığımız en önemli ders ise teknik değil, yöntemsel: bir sayıya güvenmeden önce onu nasıl ölçtüğümüzü sorgulamak. Bulduğumuz hataların çoğu hiçbir hata mesajı vermiyordu; ya sonuçları sessizce şişiriyor ya da sessizce sıfırlıyordu."
   },
-  "sinirlar": {
-    "baslik": "Sınırlılıklar ve sonraki adımlar",
-    "not": "Sonuçlarımızı dürüstçe değerlendirmek için sınırlılıkları da söylemeliyiz. Her modeli yalnızca bir kez eğittik; bu yüzden 0,89 ile 0,90 gibi küçük farklar şans eseri olabilir, PatchCore ile Autoencoder'ın tespitte başa baş olduğunu söylemek daha doğru. VisA'nın on iki kategorisinden yalnızca üçünü ve 256 piksel çözünürlüğü kullandık. Kusur sınırı için yüzde doksan dokuzluk sabit bir eşik seçtik; farklı bir oran Dice skorlarını değiştirir. PatchCore'u da orijinal makaleye göre bazı noktalarda sadeleştirdik. Sonraki adımlar olarak farklı tohumlarla tekrar etmek, tüm kategorilere genişletmek, PatchCore'un haritasını keskinleştirmek ve gerçek bir üretim hattında denemek var."
-  },
   "kapanis": {
     "baslik": "Dinlediğiniz için teşekkür ederiz",
     "not": "Dinlediğiniz için teşekkür ederiz. Kod, rapor ve bütün sonuçlar GitHub deposunda; otomatik testleri ve karşılaştırma betiğini tek komutla çalıştırabilirsiniz. Sorularınızı bekliyoruz."

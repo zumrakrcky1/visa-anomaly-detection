@@ -67,8 +67,6 @@ QA = {
                      "Evet, 100x100'lük ters kovaryans matrisi simetrik olduğundan teorik olarak yaklaşık yarısı yetirdi (kategori başına ~21 M). Biz kaydedilen dosyadaki gerçek sayıyı verdik; bu bir uygulama tercihi, yöntemin kendisi değil. Sıralama değişmiyor: Autoencoder yine en küçük."),
     "sonuc-ozet": ("En önemli öğrendiğiniz şey nedir?",
                    "Ölçümün doğruluğunu sorgulamak. En tehlikeli hatalar hiçbir uyarı vermeden sonuçları ya şişiriyor ya sıfırlıyordu."),
-    "sinirlar": ("Tek tohumla eğitmek sonucu ne kadar etkiler?",
-                 "0,01–0,02'lik farklar tek denemede şans eseri olabilir; bu yüzden onları yorumlamadık. Farklı tohumlarla tekrar edip ortalama ± sapma vermek bir sonraki adım."),
     "kapanis": ("Kodu nasıl çalıştırabilirim?",
                 "Depodaki README'de adımlar var: veri setini indirip her yöntemin train ve test modüllerini çalıştırmak, sonra python -m compare_methods ile karşılaştırma tablosunu üretmek. Testler: python -m pytest tests."),
 }

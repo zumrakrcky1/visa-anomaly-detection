@@ -1,6 +1,6 @@
 # Sunum
 
-Projenin Türkçe sunumu (35 slayt) ve sunum rehberi. Slaytlar düz HTML + CSS olarak yazıldı. Bir metin düzenleyiciyle değiştirilip tek komutla yeniden üretilebilir.
+Projenin Türkçe sunumu (34 slayt) ve sunum rehberi. Slaytlar düz HTML + CSS olarak yazıldı. Bir metin düzenleyiciyle değiştirilip tek komutla yeniden üretilebilir.
 
 ## Hazır dosyalar
 
