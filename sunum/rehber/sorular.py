@@ -22,7 +22,7 @@ QA = {
     "yontem-padim": ("Neden 100 rastgele boyut seçiliyor?",
                      "Tüm özellik boyutlarıyla kovaryans matrisi çok büyür ve tersini almak pahalı olur. PaDiM makalesi rastgele seçilen bir alt kümenin sonucu pek değiştirmediğini gösteriyor; bellek ve süre ciddi azalıyor."),
     "yontem-patchcore": ("Coreset neden %10, daha azı olmaz mı?",
-                         "Orijinal makale %1–%10 arasını deniyor. Biz %10'u seçtik; daha küçük hafıza hızlandırır ama nadir görülen normal yamaları kaçırıp yanlış alarm üretebilir. Bunu ayrıca denemedik."),
+                         "Orijinal makale %25, %10 ve %1 oranlarının sonuçlarını veriyor. Biz doğruluk ile hız arasında yaygın varsayılan olan %10'u seçtik; daha küçük hafıza hızlandırır ama nadir görülen normal yamaları kaçırıp yanlış alarm üretebilir. Başka oranları kendimiz denemedik."),
     "olcum": ("AUROC ile AP arasındaki fark ne?",
               "AUROC, normalleri doğru reddetmeyi de ödüllendirir; piksellerin %99'u normal olduğunda kolayca yükselir. AP yalnızca kusurlu piksellerin ne kadar isabetle bulunduğuna bakar, bu yüzden dengesiz veride daha dürüsttür."),
     "hatalar-giris": ("Bu hataları nasıl fark ettiniz?",
@@ -36,7 +36,7 @@ QA = {
     "hata-gpu": ("Batch'i küçültmek sonucu etkilemez mi?",
                  "Etkileyebilir, ama burada epoch süresi 49 sn'den yaklaşık 6 sn'ye indi ve modeller yine yakınsadı. Bellek sistem RAM'ine taşınca her şey yavaşlıyordu; küçük batch bunu önledi."),
     "hata-diger": ("Oracle Dice neden üst sınır değil?",
-                   "Oracle eşik, tüm test piksellerini birlikte en iyileyecek şekilde seçiliyor. Bizim Dice'ımız ise görüntü başına hesaplanıp ortalanıyor. Farklı şeyleri en iyiledikleri için gerçek Dice bazen oracle'ı geçebiliyor."),
+                   "Oracle eşik, tüm test piksellerini birlikte en iyileyecek şekilde seçiliyor. Bizim Dice'ımız ise görüntü başına hesaplanıp ortalanıyor. Farklı şeyleri en iyiledikleri için gerçek Dice bazen oracle'ı geçebiliyor. Güncel tabloda da örneği var: pcb1'de PaDiM'in Dice'ı 0,261, oracle değeri 0,252."),
     "sonuc-tespit": ("PatchCore ile Autoencoder arasındaki 0,01 fark anlamlı mı?",
                      "Hayır, tek bir eğitimle bu kadar küçük bir farkı anlamlı saymıyoruz. İkisi tespitte başa baş; asıl fark kategori bazında ortaya çıkıyor (kapsüllerde AE, kart ve cipste PatchCore)."),
     "sonuc-roc": ("ROC eğrisi ile önceki çubuk grafik arasındaki fark ne?",
@@ -53,7 +53,7 @@ QA = {
                     "Evet; yeniden üretme fikri aynı, sadece pikseller yerine ResNet18'in özelliklerini yeniden üretiyor (DFR yaklaşımı). Bunu raporda açıkça belirttik: üç yöntem de önceden eğitilmiş özellik kullanıyor."),
     "ae-kayip": ("Eğitimi neden 60 epoch'ta durdurdunuz?",
                  "Eğrilerin 50. epoch civarında düzleştiğini, doğrulama kaybının artık anlamlı düşmediğini gördük. Ayrıca her epoch sonunda doğrulama kaybını izleyip en iyi ağırlıkları sakladık; daha uzun eğitim çok küçük bir kazanç getirirdi."),
-    "ablasyon": ("Ablasyondaki küçük model kapsüllerde V4'ü geçiyor; neden ana model o değil?",
+    "ablasyon": ("Ablasyondaki piksel modeli kapsüllerde V4'ü geçiyor; neden ana model o değil?",
                  "Ana modeli testten önce V4 olarak sabitledik; sonradan değiştirmek test sızıntısı olurdu. Ayrıca o model kartta V4'ün çok gerisinde (0,77 – 0,84'e karşı 0,91)."),
     "karsilastirma": ("Gerçek bir fabrika için hangisini önerirsiniz?",
                       "Ürün sabit konumluysa ve hız önemliyse PaDiM; en yüksek tespit isteniyorsa PatchCore; ürün dağınıksa veya model küçük olmalıysa Autoencoder V4. Önce birkaç ürünle bizim yaptığımız gibi deneme yapmak gerekir."),
@@ -64,7 +64,15 @@ QA = {
     "sinirlar": ("Tek tohumla eğitmek sonucu ne kadar etkiler?",
                  "0,01–0,02'lik farklar tek denemede şans eseri olabilir; bu yüzden onları yorumlamadık. Farklı tohumlarla tekrar edip ortalama ± sapma vermek bir sonraki adım."),
     "kapanis": ("Kodu nasıl çalıştırabilirim?",
-                "Depodaki README'de adımlar var: veri setini indirip her yöntemin train ve test modüllerini çalıştırmak, sonra compare_methods.py ile karşılaştırma tablosunu üretmek. Testler: python -m pytest tests."),
+                "Depodaki README'de adımlar var: veri setini indirip her yöntemin train ve test modüllerini çalıştırmak, sonra python -m compare_methods ile karşılaştırma tablosunu üretmek. Testler: python -m pytest tests."),
+}
+
+# Bazı slaytlar için ek sorular (rehberde ana sorudan sonra gösterilir).
+EK_QA = {
+    "hata-sizinti": [("V4'ü önceden sabitlediniz diyorsunuz; ama eski bölmede en iyi çıktığı için seçilmedi mi? Bu da teste bakmak değil mi?",
+                      "Evet, tam bağımsız değil: seçim eski bölmenin test sonuçlarına dayanıyor ve kusurlu test görüntüleri iki bölmede büyük ihtimalle aynı. Ama V4 ile ondan sonraki en iyi sürüm arasındaki fark büyük (ortalama Image AUROC 0,892'ye karşı V5'in 0,806'sı); seçimi yeni bölmede yapsaydık da değişmezdi.")],
+    "ae-yolculuk": [("Ablasyondaki model 40 epoch'ta 0,847 alıyor, V3 ise 0,796. Daha büyük model neden daha kötü?",
+                  "V3 daha büyük değil: aynı mimari, aynı parametre sayısı (yaklaşık 1,03 M). Ablasyondaki Stride + Bilinear varyantı V3'ün birebir aynısı ve 0,830 alıyor. Fark eğitimde: V3 80 epoch ve girdiye hafif gürültüyle (σ = 0,03), ablasyon 40 epoch, gürültüsüz eğitildi. Hipotezimiz: uzun eğitilen Autoencoder kusurlu bölgeleri de iyi yeniden üretmeye başlıyor. Bunu ayrıca test etmedik ve tek tohumla ölçtük.")],
 }
 
 GLOSSARY = [
