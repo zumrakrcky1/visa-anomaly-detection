@@ -24,7 +24,7 @@ QA = {
     "yontem-patchcore": ("Coreset neden %10, daha azı olmaz mı?",
                          "Orijinal makale %25, %10 ve %1 oranlarının sonuçlarını veriyor. Biz doğruluk ile hız arasında yaygın varsayılan olan %10'u seçtik; daha küçük hafıza hızlandırır ama nadir görülen normal yamaları kaçırıp yanlış alarm üretebilir. Başka oranları kendimiz denemedik."),
     "olcum": ("AUROC ile AP arasındaki fark ne?",
-              "AUROC, normalleri doğru reddetmeyi de ödüllendirir; piksellerin %99'u normal olduğunda kolayca yükselir. AP yalnızca kusurlu piksellerin ne kadar isabetle bulunduğuna bakar, bu yüzden dengesiz veride daha dürüsttür."),
+              "AUROC, normalleri doğru reddetmeyi de ödüllendirir; piksellerin %99'u normal olduğunda kolayca yükselir. AP ise modelin kusur dediği piksellerin ne kadarının gerçekten kusurlu olduğuna bakar; normal zemindeki yanlış alarmlar kesinlik üzerinden puanı düşürür, bu yüzden dengesiz veride daha dürüsttür."),
     "hata-maske": ("Bu hata neden hiç hata mesajı vermedi?",
                    "Kod teknik olarak doğru çalışıyordu; sadece maske değerleri beklenenden küçüktü. Programlama hatası değil veri biçimi hatasıydı, bu yüzden yalnızca sonuçların mantıksızlığından yakalanabildi."),
     "hata-sizinti": ("Sızıntıyı düzeltince sonuçlar neden çok değişmedi?",
