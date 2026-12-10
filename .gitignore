@@ -39,5 +39,6 @@ Thumbs.db
 # Çalıştırma logları
 logs/
 
-# Sunum: HTML çıktısı yeniden üretilebilir ve büyük (~10 MB)
+# Sunum: HTML ve PDF çıktıları kaynaktan yeniden üretilir, depoda tutulmaz
 sunum/cikti/*.html
+sunum/cikti/*.pdf

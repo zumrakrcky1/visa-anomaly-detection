@@ -2,14 +2,14 @@
 
 Projenin Türkçe sunumu (34 slayt) ve sunum rehberi. Slaytlar düz HTML + CSS olarak yazıldı. Bir metin düzenleyiciyle değiştirilip tek komutla yeniden üretilebilir.
 
-## Hazır dosyalar
+Depoda hazır PDF tutulmaz; eski bir kopyayla karışmaması için çıktılar her seferinde kaynaktan üretilir (aşağıda). Üretilen dosyalar `cikti/` altına yazılır ve git'e eklenmez:
 
 | Dosya | İçerik |
 |---|---|
-| [`cikti/VisA_Anomali_Sunumu.pdf`](cikti/VisA_Anomali_Sunumu.pdf) | Sunum, her sayfa bir slayt |
-| [`cikti/VisA_Sunum_Rehberi.pdf`](cikti/VisA_Sunum_Rehberi.pdf) | Her slayt için görüntü, ne anlatılacağı ve gelebilecek bir soru; sonda terimler sözlüğü |
+| `cikti/VisA_Anomali_Sunumu.html` / `.pdf` | Sunum, her sayfa bir slayt |
+| `cikti/VisA_Sunum_Rehberi.pdf` | Her slayt için görüntü, ne anlatılacağı ve gelebilecek bir soru; sonda terimler sözlüğü |
 
-Sunumu tam ekran göstermek için HTML sürümünü üretin (aşağıda). Tarayıcıda açılır, ← → ile gezilir, **F** tam ekran yapar. Görseller dosyanın içine gömülüdür, internet olmadan da çalışır. Yalnızca yazı tipleri Google Fonts'tan yüklenir; internet yoksa benzer bir yazı tipi kullanılır.
+Sunumu tam ekran göstermek için HTML sürümünü kullanın. Tarayıcıda açılır, ← → ile gezilir, **F** tam ekran yapar. Görseller dosyanın içine gömülüdür, internet olmadan da çalışır. Yalnızca yazı tipleri Google Fonts'tan yüklenir; internet yoksa benzer bir yazı tipi kullanılır.
 
 ## Üretmek
 
